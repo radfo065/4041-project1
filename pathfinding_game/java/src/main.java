@@ -36,6 +36,9 @@ public class main {
   private int[][] findCorrectPath(int pathCost, int[] currentPosition, int[][] valueGrid) {
     int height = valueGrid.length;
     int width = valueGrid[0].length;
+    int[][] correctPath = new int[height*width][2]; //maximum path, 2 for coordinate pairs
+    //Goal: find min path based on pathCost.
+    //Goal: only add paths to final answer if relevant.
     int x = currentPosition[0];
     int y = currentPosition[1];
     if (x == height && y == width) {

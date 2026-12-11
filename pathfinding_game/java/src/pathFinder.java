@@ -14,8 +14,8 @@ public class pathFinder {
     this.width = inputGrid[0].length;
   }
 
-  //Meant to be run on rectangular matrices, to navigate from upper left corner to lower right corner
-  public int[][] findCorrectPath(int pathCost, int[] startPosition, int[][] valueGrid) {
+  //Meant to be run on rectangular matrices, to navigate from upper left corner (0,0) to lower right corner
+  public int[][] findCorrectPath(int[] startPosition) {
     int[][] correctPath = new int[height * width][2]; //maximum path, 2 for coordinate pairs
     //Goal: find min path based on pathCost.
     findMinPath(0, startPosition); //has now updated valueGrid variable.
@@ -73,9 +73,9 @@ public class pathFinder {
     if (x == height && y == width) {
       return pathCost;
     } else {
-      valueGrid[x][y] = pathCost;
       int costHere = inputGrid[x][y];
       int currentPathCost = pathCost + costHere;
+      valueGrid[x][y] = currentPathCost;
       int[] goRight = {x + 1, y};
       int[] goDown = {x, y + 1};
       return ( min( findMinPath( currentPathCost, goRight), findMinPath(currentPathCost, goDown ) ) );

@@ -4,6 +4,9 @@ public class main {
     int[][] testArray = {{1, 2, 3},
                          {1, 2, 1},
                          {4, 4, 3}};
+//    int[][] expect =  {{1, 3, 6},
+//                       {2, 4, 5},
+//                       {6, 8, 8}};
     Game pathfindingGame = new Game(testArray);
     pathfindingGame.play();
 //    playGame(testArray);

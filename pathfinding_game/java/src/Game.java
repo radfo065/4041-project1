@@ -81,7 +81,8 @@ public class Game {
       moveDirection = userInput.next();
     }
     //debugging
-    System.out.println("you input:\t" + moveDirection);
+//    System.out.println("you input:\t" + moveDirection);
+    displayGrid(correctPath, new int[] {0, 0}); //I see that "correctPath" is. NOT correct.
 
 //    userInput.next(); //this should clear out excess items?
     int x = curPosition[0];
@@ -90,7 +91,7 @@ public class Game {
     //if we went down, change curPosition x+1
     //also, check that we're not escaping the grid
     if (moveDirection.equals("s")) {
-      if (correctPath[numMoves][0] == x && correctPath[numMoves][1] == y) {
+      if (correctPath[numMoves + 1][0] == (x + 1) && correctPath[numMoves + 1][1] == y) {
         curPosition[0]++;
         numMoves++;
       } else {
@@ -102,7 +103,7 @@ public class Game {
     //if we went right, change curPosition y+1
     //also, check that we're not escaping the grid
     else if (moveDirection.equals("d")) {
-      if (correctPath[numMoves][0] == x && correctPath[numMoves][1] == y) {
+      if (correctPath[numMoves + 1][0] == x && correctPath[numMoves + 1][1] == (y + 1)) {
         curPosition[1]++;
         numMoves++;
       } else {

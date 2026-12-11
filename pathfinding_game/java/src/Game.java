@@ -2,6 +2,8 @@ import java.util.Scanner;
 
 public class Game {
 
+  public static final String ANSI_RED = "\u001B[31m";
+  public static final String ANSI_RESET = "\u001B[37m";
   private int[] playerPosition;
   private int[][] correctPath;
   private int[][] gameGrid;
@@ -48,7 +50,7 @@ public class Game {
   //updates current position
   //returns if we're at the end of the game
   private boolean runGame(int[][] gameGrid, int[] curPosition) {
-    displayGrid(gameGrid);
+    displayGrid(gameGrid, curPosition);
     Scanner userInput = new Scanner(System.in);
     System.out.println("Traverse the grid! Move down or right, WASD\n");
     char moveDirection = userInput.next().charAt(0);
@@ -71,20 +73,26 @@ public class Game {
       curPosition[1]++;
     }
 
+    userInput.close();
+
     if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
       return true;
     } //else:
     return false;
   }
 
-  private void displayGrid(int[][] input) {
+  private void displayGrid(int[][] input, int[] curPosition) {
     int height = input.length;
     int width;
     for (int i = 0; i < height; i++) {
       System.out.print("| ");
       width = input[i].length;
       for (int j = 0; j < width; j++) {
-        System.out.print(" " + input[i][j] + " ");
+        if (curPosition[0] == i && curPosition[1] == j) {
+          System.out.print(ANSI_RED + " " + input[i][j] + " " + ANSI_RESET);
+        } else {
+          System.out.print(" " + input[i][j] + " ");
+        }
       }
       System.out.println(" |");
     }

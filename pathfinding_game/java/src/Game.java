@@ -11,6 +11,7 @@ public class Game {
   private boolean atEnd = false;
   private int[] endPosition;
   private int numMoves;
+  private Scanner userInput;
 
   public Game(int[][] gameGrid) {
     if (gameGrid != null) {
@@ -36,6 +37,7 @@ public class Game {
       int endX = gameGrid.length;
       int endY = gameGrid[0].length;
       endPosition = new int[]{endX, endY};
+      userInput = new Scanner(System.in);
 
       //game start
       System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
@@ -46,10 +48,13 @@ public class Game {
       }
       if (!(numLives > 0)) {
         System.out.println("You ran out of lives! Try again?");
+        userInput.close();
       } else if (atEnd) {
         System.out.println("You made it on the shortest path! Congratulations!");
+        userInput.close();
       } else { //consider throwing an actual error(ends program) and catching it here.
         System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
+        userInput.close();
       }
     }
   }
@@ -60,7 +65,6 @@ public class Game {
   //returns if we're at the end of the game
   private boolean runGame(int[][] gameGrid, int[] curPosition) {
     displayGrid(gameGrid, curPosition);
-    Scanner userInput = new Scanner(System.in);
     System.out.println("Traverse the grid! Move down or right, WASD\n");
 //    char moveDirection = userInput.next().charAt(0);
 //    while (moveDirection != 'd' &&  moveDirection != 's'){
@@ -69,13 +73,17 @@ public class Game {
 //      // thanks to https://stackoverflow.com/questions/13942701/take-a-char-input-from-the-scanner
 //      // for helping me find how to grab a character using Scanner
 //    }
-    String moveDirection = userInput.nextLine();
+//    String moveDirection = "";
+//    System.out.println("current input:\t" + moveDirection);
+    String moveDirection = userInput.next();
     while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){
       System.out.println("[Invalid input]\nUse WASD (s or d) to move down or right.\n");
-      moveDirection = userInput.nextLine();
+      moveDirection = userInput.next();
     }
+    //debugging
+    System.out.println("you input:\t" + moveDirection);
 
-    userInput.close();
+//    userInput.next(); //this should clear out excess items?
     int x = curPosition[0];
     int y = curPosition[1];
 
@@ -99,7 +107,7 @@ public class Game {
         numMoves++;
       } else {
         numLives--;
-        System.out.println("Incorrect move! That's not the shortest path");
+        System.out.println("Incorrect move! That's not the shortest path\n\n");
       }
     }
 

@@ -70,7 +70,10 @@ public class PathFinder {
   public int findMinPath(int pathCost, int[] currentPosition) {
     int x = currentPosition[0];
     int y = currentPosition[1];
-    if (x == height && y == width) {
+    if (x == height || y == width) {
+      return Integer.MAX_VALUE;
+    } //prevent out of bounds.
+    if (x == (height - 1) && y == (width - 1)) {
       return pathCost;
     } else {
       int costHere = inputGrid[x][y];

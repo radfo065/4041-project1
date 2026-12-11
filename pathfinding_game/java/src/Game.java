@@ -9,7 +9,8 @@ public class Game {
   private int[][] gameGrid;
   private int numLives = 3; //arbitrary default 3 lives
   private boolean atEnd = false;
-  int[] endPosition;
+  private int[] endPosition;
+  private int numMoves;
 
   public Game(int[][] gameGrid) {
     if (gameGrid != null) {
@@ -22,26 +23,31 @@ public class Game {
   public void play() {
     if (gameGrid.length == 1 && gameGrid[0].length == 1) {
       System.out.println("start = end. You've made it through the path by being here!");
-    }
-    System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
-    int[] startPosition = {0, 0};
-    playerPosition = startPosition;
-    PathFinder pathFinder = new PathFinder(gameGrid);
-    correctPath = pathFinder.findCorrectPath(startPosition);
-    int endX = gameGrid.length;
-    int endY = gameGrid[0].length;
-    endPosition = new int[] {endX, endY};
-    while (numLives > 0 && !atEnd) {
-      //run game
-      //game needs to start at position, but position shouldn't be an input... another class...?
-      atEnd = runGame(gameGrid, playerPosition);
-    }
-    if (!(numLives > 0)) {
-      System.out.println("You ran out of lives! Try again?");
-    } else if (atEnd) {
-      System.out.println("You made it on the shortest path! Congratulations!");
-    } else { //consider throwing an actual error(ends program) and catching it here.
-      System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
+    } else {
+      //set up
+      numMoves = 0;
+      int[] startPosition = {0, 0};
+      playerPosition = startPosition;
+      PathFinder pathFinder = new PathFinder(gameGrid);
+      correctPath = pathFinder.findCorrectPath(startPosition);
+      int endX = gameGrid.length;
+      int endY = gameGrid[0].length;
+      endPosition = new int[]{endX, endY};
+
+      //game start
+      System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
+      while (numLives > 0 && !atEnd) {
+        //run game
+        //game needs to start at position, but position shouldn't be an input... another class...?
+        atEnd = runGame(gameGrid, playerPosition);
+      }
+      if (!(numLives > 0)) {
+        System.out.println("You ran out of lives! Try again?");
+      } else if (atEnd) {
+        System.out.println("You made it on the shortest path! Congratulations!");
+      } else { //consider throwing an actual error(ends program) and catching it here.
+        System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
+      }
     }
   }
 
@@ -61,19 +67,33 @@ public class Game {
       // for helping me find how to grab a character using Scanner
     }
 
+    userInput.close();
+    int x = curPosition[0];
+    int y = curPosition[1];
+
     //if we went down, change curPosition x+1
     //also, check that we're not escaping the grid
-    if (moveDirection == 'd') {
-      curPosition[0]++;
+    if (moveDirection == 's') {
+      if (correctPath[numMoves][0] == x && correctPath[numMoves][1] == y) {
+        curPosition[0]++;
+        numMoves++;
+      } else {
+        numLives--;
+        System.out.println("Incorrect move! That's not the shortest path");
+      }
     }
 
     //if we went right, change curPosition y+1
     //also, check that we're not escaping the grid
-    else if (moveDirection == 's') {
-      curPosition[1]++;
+    else if (moveDirection == 'd') {
+      if (correctPath[numMoves][0] == x && correctPath[numMoves][1] == y) {
+        curPosition[1]++;
+        numMoves++;
+      } else {
+        numLives--;
+        System.out.println("Incorrect move! That's not the shortest path");
+      }
     }
-
-    userInput.close();
 
     if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
       return true;
@@ -90,6 +110,8 @@ public class Game {
       for (int j = 0; j < width; j++) {
         if (curPosition[0] == i && curPosition[1] == j) {
           System.out.print(ANSI_RED + " " + input[i][j] + " " + ANSI_RESET);
+          //thanks to https://www.geeksforgeeks.org/java/how-to-print-colored-text-in-java-console/
+          // for colors
         } else {
           System.out.print(" " + input[i][j] + " ");
         }

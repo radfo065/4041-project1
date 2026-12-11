@@ -49,11 +49,31 @@ public class Game {
   //returns if we're at the end of the game
   private boolean runGame(int[][] gameGrid, int[] curPosition) {
     displayGrid(gameGrid);
-    Scanner myObj = new Scanner(System.in);
-
-    if (curPosition[0] == endPosition[0] && curPosition[1] == endPosition[1]) { //can I do .equals? or not good enough?
-      return true;
+    Scanner userInput = new Scanner(System.in);
+    System.out.println("Traverse the grid! Move down or right, WASD\n");
+    char moveDirection = userInput.next().charAt(0);
+    while (moveDirection != 'd' &&  moveDirection != 's'){
+      System.out.println("[Invalid input]\nUse WASD (s or d) to move right or down.\n");
+      moveDirection = userInput.next().charAt(0);
+      // thanks to https://stackoverflow.com/questions/13942701/take-a-char-input-from-the-scanner
+      // for helping me find how to grab a character using Scanner
     }
+
+    //if we went down, change curPosition x+1
+    //also, check that we're not escaping the grid
+    if (moveDirection == 'd') {
+      curPosition[0]++;
+    }
+
+    //if we went right, change curPosition y+1
+    //also, check that we're not escaping the grid
+    else if (moveDirection == 's') {
+      curPosition[1]++;
+    }
+
+    if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
+      return true;
+    } //else:
     return false;
   }
 

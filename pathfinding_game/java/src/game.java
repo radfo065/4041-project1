@@ -16,32 +16,28 @@ public class Game {
   }
 
   public void play() {
-    if (gameGrid != null) {
-      if (gameGrid.length == 1 && gameGrid[0].length == 1) {
-        System.out.println("start = end. You've made it through the path by being here!");
-      }
-      System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
-      int[] startPosition = {0, 0};
-      playerPosition = startPosition;
-      pathFinder pathFinder = new pathFinder(gameGrid);
-      correctPath = pathFinder.findCorrectPath(startPosition);
-      int endX = gameGrid.length;
-      int endY = gameGrid[0].length;
-      endPosition = new int[] {endX, endY};
-      while (numLives > 0 && !atEnd) {
-        //run game
-        //game needs to start at position, but position shouldn't be an input... another class...?
-        atEnd = runGame(gameGrid, startPosition);
-      }
-      if (!(numLives > 0)) {
-        System.out.println("You ran out of lives! Try again?");
-      } else if (atEnd) {
-        System.out.println("You made it on the shortest path! Congratulations!");
-      } else { //consider throwing an actual error(ends program) and catching it here.
-        System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
-      }
-    } else {
-      System.out.println("Can't play Pathfinding on a null matrix!");
+    if (gameGrid.length == 1 && gameGrid[0].length == 1) {
+      System.out.println("start = end. You've made it through the path by being here!");
+    }
+    System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
+    int[] startPosition = {0, 0};
+    playerPosition = startPosition;
+    pathFinder pathFinder = new pathFinder(gameGrid);
+    correctPath = pathFinder.findCorrectPath(startPosition);
+    int endX = gameGrid.length;
+    int endY = gameGrid[0].length;
+    endPosition = new int[] {endX, endY};
+    while (numLives > 0 && !atEnd) {
+      //run game
+      //game needs to start at position, but position shouldn't be an input... another class...?
+      atEnd = runGame(gameGrid, startPosition);
+    }
+    if (!(numLives > 0)) {
+      System.out.println("You ran out of lives! Try again?");
+    } else if (atEnd) {
+      System.out.println("You made it on the shortest path! Congratulations!");
+    } else { //consider throwing an actual error(ends program) and catching it here.
+      System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
     }
   }
 

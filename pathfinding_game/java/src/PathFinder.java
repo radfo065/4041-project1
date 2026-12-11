@@ -1,13 +1,13 @@
 import static java.lang.Math.min;
 
-public class pathFinder {
+public class PathFinder {
   private int[][] correctPath;
   private int[][] inputGrid;
   private int[][] valueGrid;
   private int height;
   private int width;
 
-  public pathFinder(int[][] inputGrid) {
+  public PathFinder(int[][] inputGrid) {
     this.inputGrid = inputGrid;
     this.valueGrid = inputGrid.clone();
     this.height = inputGrid.length;

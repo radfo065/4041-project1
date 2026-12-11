@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Game {
 
   private int[] playerPosition;
@@ -22,7 +24,7 @@ public class Game {
     System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
     int[] startPosition = {0, 0};
     playerPosition = startPosition;
-    pathFinder pathFinder = new pathFinder(gameGrid);
+    PathFinder pathFinder = new PathFinder(gameGrid);
     correctPath = pathFinder.findCorrectPath(startPosition);
     int endX = gameGrid.length;
     int endY = gameGrid[0].length;
@@ -30,7 +32,7 @@ public class Game {
     while (numLives > 0 && !atEnd) {
       //run game
       //game needs to start at position, but position shouldn't be an input... another class...?
-      atEnd = runGame(gameGrid, startPosition);
+      atEnd = runGame(gameGrid, playerPosition);
     }
     if (!(numLives > 0)) {
       System.out.println("You ran out of lives! Try again?");
@@ -47,6 +49,7 @@ public class Game {
   //returns if we're at the end of the game
   private boolean runGame(int[][] gameGrid, int[] curPosition) {
     displayGrid(gameGrid);
+    Scanner myObj = new Scanner(System.in);
 
     if (curPosition[0] == endPosition[0] && curPosition[1] == endPosition[1]) { //can I do .equals? or not good enough?
       return true;

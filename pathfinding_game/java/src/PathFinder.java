@@ -1,6 +1,7 @@
 import static java.lang.Math.min;
 
 public class PathFinder {
+
   private int[][] correctPath;
   private int[][] inputGrid;
   private int[][] valueGrid;
@@ -17,8 +18,8 @@ public class PathFinder {
     this.width = inputGrid[0].length;
   }
 
-  //Meant to be run on rectangular matrices,
-  // assumes start position is (0,9)
+  // Meant to be run on rectangular matrices,
+  // assumes start position is (0,0)
   // to navigate from upper left corner (0,0) to lower right corner,
   // down and right moves only
   public int[][] findCorrectPath(int[] startPosition) {
@@ -30,10 +31,12 @@ public class PathFinder {
     int x = startPosition[0];
     int y = startPosition[1];
     int index = 0; //location in correctPath to put this part of the path.
+
     //first step performed before the loop:
     correctPath[index][0] = x;
     correctPath[index][1] = y; //these should make [0,0]
     index++;
+
     while (x < (height - 1) && y < (width - 1)) {
       //add to list: look up and left, and choose better number.
       if (valueGrid[x+1][y] < valueGrid[x][y+1]) {
@@ -43,7 +46,7 @@ public class PathFinder {
         correctPath[index][1] = y;
         index++;
       } else {
-        //add right
+        //add right, move position right
         y++;
         correctPath[index][0] = x;
         correctPath[index][1] = y;
@@ -97,16 +100,4 @@ public class PathFinder {
     return valueGrid[x][y];
   }
 
-  private void displayGrid(int[][] input) {
-    int height = input.length;
-    int width;
-    for (int i = 0; i < height; i++) {
-      System.out.print("| ");
-      width = input[i].length;
-      for (int j = 0; j < width; j++) {
-        System.out.print(" " + input[i][j] + " ");
-      }
-      System.out.println(" |");
-    }
-  }
 }

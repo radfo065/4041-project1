@@ -84,7 +84,6 @@ public class Game {
         System.out.println("Incorrect move! That's not the shortest path");
       }
     }
-
     //if we went right, change curPosition y+1
     //also, check that we're not escaping the grid
     else if (moveDirection.equals("d")) {
@@ -97,11 +96,6 @@ public class Game {
       }
     }
 
-    //TODO: debugging
-    System.out.println("Displaying goal x: " + endPosition[0]);
-    System.out.println("Displaying goal y: " + endPosition[1]);
-    System.out.println("Displaying current x: " + curPosition[0]);
-    System.out.println("Displaying current y: " + curPosition[1]);
     if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
       return true;
     } else {
@@ -127,4 +121,5 @@ public class Game {
       System.out.println(" |");
     }
   }
+
 }

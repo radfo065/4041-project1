@@ -34,8 +34,8 @@ public class Game {
       playerPosition = startPosition;
       PathFinder pathFinder = new PathFinder(gameGrid);
       correctPath = pathFinder.findCorrectPath(startPosition);
-      int endX = gameGrid.length;
-      int endY = gameGrid[0].length;
+      int endX = gameGrid.length - 1;
+      int endY = gameGrid[0].length - 1;
       endPosition = new int[]{endX, endY};
       userInput = new Scanner(System.in);
 
@@ -108,14 +108,20 @@ public class Game {
         numMoves++;
       } else {
         numLives--;
-        System.out.println("Incorrect move! That's not the shortest path\n\n");
+        System.out.println(ANSI_RED + "\nIncorrect move! That's not the shortest path.\n\n" + ANSI_RESET);
       }
     }
 
+    //TODO: debugging
+    System.out.println("Displaying goal x: " + endPosition[0]);
+    System.out.println("Displaying goal y: " + endPosition[1]);
+    System.out.println("Displaying current x: " + curPosition[0]);
+    System.out.println("Displaying current y: " + curPosition[1]);
     if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
       return true;
-    } //else:
-    return false;
+    } else {
+      return false;
+    }
   }
 
   private void displayGrid(int[][] input, int[] curPosition) {

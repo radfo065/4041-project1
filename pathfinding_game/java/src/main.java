@@ -18,7 +18,7 @@ public class main {
 //                        {8, 8, 5, 3},
 //                        {6, 5, 4, 2},
 //                        {8, 6, 3, 1}};
-    Game pathfindingGame = new Game(testArray2);
+    Game pathfindingGame = new Game(testArray);
     pathfindingGame.play();
 //    playGame(testArray);
   }

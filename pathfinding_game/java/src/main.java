@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class main {
 
   public static void main(String[] argena) {
@@ -22,8 +24,26 @@ public class main {
                           {2, 5, 3, 2, 9, 1, 4},
                           {7, 3, 4, 4, 6, 3, 5},
                           {1, 9, 3, 2, 6, 9, 0}};
-    Game pathfindingGame = new Game(testArray3);
-    pathfindingGame.play();
+    Scanner userInput = new Scanner(System.in);
+    System.out.println("Pick a difficulty!\n\t'e' - Easy;\n\t'm' - Medium\n\t'h' - Hard");
+    String choice = userInput.next();
+    while (!(choice.equals("e")) && !(choice.equals("m")) && !(choice.equals("h"))){
+      System.out.println("[Invalid input]\nChoose 'e', 'm', or 'h'\n");
+      choice = userInput.next();
+    }
+    if (choice.equals("e")) {
+      Game pathfindingGame = new Game(testArray);
+      pathfindingGame.play();
+      userInput.close();
+    } else if (choice.equals("m")) {
+      Game pathfindingGame = new Game(testArray2);
+      pathfindingGame.play();
+      userInput.close();
+    } else {
+      Game pathfindingGame = new Game(testArray3);
+      pathfindingGame.play();
+      userInput.close();
+    }
   }
 
 }

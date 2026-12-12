@@ -34,8 +34,8 @@ public class Project1Game {
       numMoves = 0;
       int[] startPosition = {0, 0};
       playerPosition = startPosition;
-      PathFinder pathFinder = new PathFinder(gameGrid);
-      correctPath = pathFinder.findCorrectPath(startPosition);
+      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
+      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
       int endX = gameGrid.length - 1;
       int endY = gameGrid[0].length - 1;
       endPosition = new int[]{endX, endY};

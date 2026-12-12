@@ -1,24 +1,26 @@
 import java.util.Dictionary;
+import java.util.LinkedList;
 
 import static java.lang.Math.min;
 
 public class DijkstraPathFinder {
 
-  private int[][] correctPath;
-  private int[][] inputGrid;
-  private int[][] valueGrid;
-
+  private LinkedList<String[]> correctPath;
   private Dictionary nodes;
   private int numNodes;
+  private Dictionary visitedList; //-1 for unvisited
 
-  public DijkstraPathFinder(int[][] inputGrid) {
-    this.inputGrid = inputGrid;
-    this.valueGrid = inputGrid.clone();
-    for (int i = 0; i < inputGrid.length; i++) { //deep copy
-      this.inputGrid[i] = inputGrid[i].clone();
+  public DijkstraPathFinder(Dictionary nodes) {
+    this.nodes = nodes;
+    numNodes =
+
+    //old stuff below
+    this.valueGrid = nodes.clone();
+    for (int i = 0; i < nodes.length; i++) { //deep copy
+      this.nodes[i] = nodes[i].clone();
     }
-    this.height = inputGrid.length;
-    this.width = inputGrid[0].length;
+    this.height = nodes.length;
+    this.width = nodes[0].length;
   }
 
   // Meant to be run on rectangular matrices,

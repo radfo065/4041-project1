@@ -22,6 +22,7 @@ public class PathFinder {
   // assumes start position is (0,0)
   // to navigate from upper left corner (0,0) to lower right corner,
   // down and right moves only
+  // returns only one correct path, preferring rightward over downward on ties.
   public int[][] findCorrectPath(int[] startPosition) {
     correctPath = new int[height + width][2]; //maximum path, 2 for coordinate pairs
     //Goal: find min path based on pathCost.
@@ -99,5 +100,19 @@ public class PathFinder {
 
     return valueGrid[x][y];
   }
+
+  //vestigial for testing purposes.
+//  private void displayGrid(int[][] input) {
+//    int height = input.length;
+//    int width;
+//    for (int i = 0; i < height; i++) {
+//      System.out.print("| ");
+//      width = input[i].length;
+//      for (int j = 0; j < width; j++) {
+//        System.out.print(" " + input[i][j] + " ");
+//      }
+//      System.out.println(" |");
+//    }
+//  }
 
 }

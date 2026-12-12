@@ -15,7 +15,14 @@ public class main {
 //                        {8, 8, 5, 3},
 //                        {6, 5, 4, 2},
 //                        {8, 6, 3, 1}};
-    Game pathfindingGame = new Game(testArray);
+    int[][] testArray3 = {{1, 1, 3, 2, 6, 1, 2},
+                          {5, 4, 3, 2, 8, 5, 8},
+                          {7, 1, 2, 2, 3, 4, 2},
+                          {3, 2, 3, 2, 1, 3, 2},
+                          {2, 5, 3, 2, 9, 1, 4},
+                          {7, 3, 4, 4, 6, 3, 5},
+                          {1, 9, 3, 2, 6, 9, 0}};
+    Game pathfindingGame = new Game(testArray3);
     pathfindingGame.play();
   }
 

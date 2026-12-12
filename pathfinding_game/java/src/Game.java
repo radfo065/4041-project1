@@ -1,5 +1,7 @@
 import java.util.Scanner;
 
+
+//must be run on square matrices.
 public class Game {
 
   public static final String ANSI_RED = "\u001B[31m";

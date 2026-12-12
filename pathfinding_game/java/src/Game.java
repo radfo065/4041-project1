@@ -43,7 +43,6 @@ public class Game {
       System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
       while (numLives > 0 && !atEnd) {
         //run game
-        //game needs to start at position, but position shouldn't be an input... another class...?
         atEnd = runGame(gameGrid, playerPosition);
       }
       if (!(numLives > 0)) {
@@ -66,25 +65,11 @@ public class Game {
   private boolean runGame(int[][] gameGrid, int[] curPosition) {
     displayGrid(gameGrid, curPosition);
     System.out.println("Traverse the grid! Move down or right, WASD\n");
-//    char moveDirection = userInput.next().charAt(0);
-//    while (moveDirection != 'd' &&  moveDirection != 's'){
-//      System.out.println("[Invalid input]\nUse WASD (s or d) to move down or right.\n");
-//      moveDirection = userInput.next().charAt(0);
-//      // thanks to https://stackoverflow.com/questions/13942701/take-a-char-input-from-the-scanner
-//      // for helping me find how to grab a character using Scanner
-//    }
-//    String moveDirection = "";
-//    System.out.println("current input:\t" + moveDirection);
     String moveDirection = userInput.next();
     while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){
       System.out.println("[Invalid input]\nUse WASD (s or d) to move down or right.\n");
       moveDirection = userInput.next();
     }
-    //TODO: debugging
-//    System.out.println("you input:\t" + moveDirection);
-    displayGrid(correctPath, new int[] {0, 0});
-
-//    userInput.next(); //this should clear out excess items?
     int x = curPosition[0];
     int y = curPosition[1];
 

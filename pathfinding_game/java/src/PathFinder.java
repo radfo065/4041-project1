@@ -24,17 +24,9 @@ public class PathFinder {
   public int[][] findCorrectPath(int[] startPosition) {
     correctPath = new int[height + width][2]; //maximum path, 2 for coordinate pairs
     //Goal: find min path based on pathCost.
-    //TODO: make good findMinPath
-//    findMinPath(0, startPosition); //has now updated valueGrid variable.
-//    findMinPath2(startPosition); //has now updated valueGrid variable.
-//    findMinPath3(new int[] {(height - 1), (width - 1)}); //updates valueGrid variable.
-    findMinPath4(startPosition); //updates valueGrid variable.
+    findMinPath(startPosition); //updates valueGrid variable.
 
     //Goal: only add paths to final answer if relevant.
-    //TODO: debug
-    System.out.println("\n====printing final valueGrid====");
-    displayGrid(valueGrid);
-
     int x = startPosition[0];
     int y = startPosition[1];
     int index = 0; //location in correctPath to put this part of the path.
@@ -82,89 +74,7 @@ public class PathFinder {
   }
 
   //Assume we start in top left (0,0), and work to bottom right (row x, column y)
-  public int findMinPath(int pathCost, int[] currentPosition) {
-    int x = currentPosition[0];
-    int y = currentPosition[1];
-    if (x == height || y == width) {
-      return Integer.MAX_VALUE;
-    } //prevent out of bounds.
-    if (x == (height - 1) && y == (width - 1)) {
-      return pathCost;
-    } else {
-      int costHere = inputGrid[x][y]; //grabbing from the original matrix
-      int currentPathCost = pathCost + costHere;
-      valueGrid[x][y] = currentPathCost;
-      int[] goRight = {x, y + 1};
-      int[] goDown = {x + 1, y};
-      System.out.println("====printing valueGrid====");
-      displayGrid(valueGrid);
-      System.out.println("====printed  valueGrid====");
-      return ( min( findMinPath( currentPathCost, goRight), findMinPath(currentPathCost, goDown ) ) );
-    }
-  }
-
-  //Assume we start in top left (0,0), and work to bottom right (row x, column y)
-  public int findMinPath2(int[] currentPosition) {
-    //pull x and y from given position
-    int x = currentPosition[0];
-    int y = currentPosition[1];
-    //if we're reaching outside of the border, do not use this value. Please.
-    if (x == height) {
-      return inputGrid[x-1][y];
-    } else if (y == width) {
-      return inputGrid[x][y-1];
-    } else {
-      int costHere = inputGrid[x][y]; //grabbing from the original matrix
-      //shortcut names for movement directions
-      int[] goRight = {x, y + 1};
-      int[] goDown = {x + 1, y};
-      //TODO: debug
-//      System.out.println("====printing valueGrid====");
-//      displayGrid(valueGrid);
-//      System.out.println("====printed  valueGrid====");
-      valueGrid[x][y] =  ( min( costHere + findMinPath2(goRight),
-                                costHere + findMinPath2(goDown ) ) );
-
-      //TODO: debug
-      System.out.println("====printing valueGrid here====");
-      System.out.println("\tx is: " + x + "\t y is: " + y);
-      System.out.println("\tvalue here is: " + valueGrid[x][y]);
-      return valueGrid[x][y];
-    }
-  }
-
-  //Assume we start in top left (0,0), and work to bottom right (row x, column y)
-  public int findMinPath3(int[] currentPosition) {
-    //pull x and y from given position
-    int x = currentPosition[0];
-    int y = currentPosition[1];
-    int costHere = inputGrid[x][y]; //grabbing from the original matrix
-    //shortcut names for movement directions
-    int[] goLeft = {x, y - 1};
-    int[] goUp = {x - 1, y};
-    //TODO: debug
-
-//      System.out.println("====printing valueGrid====");
-//      displayGrid(valueGrid);
-//      System.out.println("====printed  valueGrid====");
-    if (goLeft[1] < 0) {
-      valueGrid[x][y] =  (costHere + findMinPath3(goUp));
-    }
-    else if (goUp[0] < 0) {
-      valueGrid[x][y] = (costHere + findMinPath3(goLeft));
-    } //else:
-    valueGrid[x][y] =  ( min( costHere + findMinPath3(goLeft),
-                              costHere + findMinPath3(goUp  ) ) );
-
-    //TODO: debug
-    System.out.println("====printing valueGrid here====");
-    System.out.println("\tx is: " + x + "\t y is: " + y);
-    System.out.println("\tvalue here is: " + valueGrid[x][y]);
-    return valueGrid[x][y];
-  }
-
-  //Assume we start in top left (0,0), and work to bottom right (row x, column y)
-  public int findMinPath4(int[] currentPosition) {
+  public int findMinPath(int[] currentPosition) {
     //pull x and y from given position
     int x = currentPosition[0];
     int y = currentPosition[1];
@@ -172,26 +82,18 @@ public class PathFinder {
     //shortcut names for movement directions
     int[] goRight = {x, y + 1};
     int[] goDown = {x + 1, y};
-    //TODO: debug
 
-//      System.out.println("====printing valueGrid====");
-//      displayGrid(valueGrid);
-//      System.out.println("====printed  valueGrid====");
     if (goRight[1] == height && goDown[0]  == width) {
       valueGrid[x][y] = costHere;
     } else if (goDown[0]  == width) {
-      valueGrid[x][y] = (costHere + findMinPath4(goRight));
+      valueGrid[x][y] = (costHere + findMinPath(goRight));
     } else if (goRight[1] == height) {
-      valueGrid[x][y] = (costHere + findMinPath4(goDown));
+      valueGrid[x][y] = (costHere + findMinPath(goDown));
     } else {
-      valueGrid[x][y] = (min(costHere + findMinPath4(goRight),
-          costHere + findMinPath4(goDown)));
+      valueGrid[x][y] = (min(costHere + findMinPath(goRight),
+          costHere + findMinPath(goDown)));
     }
 
-    //TODO: debug
-//    System.out.println("====printing valueGrid here====");
-//    System.out.println("\tx is: " + x + "\t y is: " + y);
-//    System.out.println("\tvalue here is: " + valueGrid[x][y]);
     return valueGrid[x][y];
   }
 

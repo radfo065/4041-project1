@@ -80,9 +80,9 @@ public class Game {
       System.out.println("[Invalid input]\nUse WASD (s or d) to move down or right.\n");
       moveDirection = userInput.next();
     }
-    //debugging
+    //TODO: debugging
 //    System.out.println("you input:\t" + moveDirection);
-    displayGrid(correctPath, new int[] {0, 0}); //I see that "correctPath" is. NOT correct.
+    displayGrid(correctPath, new int[] {0, 0});
 
 //    userInput.next(); //this should clear out excess items?
     int x = curPosition[0];

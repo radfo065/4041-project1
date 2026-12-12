@@ -183,14 +183,15 @@ public class PathFinder {
       valueGrid[x][y] = (costHere + findMinPath4(goRight));
     } else if (goRight[1] == height) {
       valueGrid[x][y] = (costHere + findMinPath4(goDown));
-    }//else:
-    valueGrid[x][y] =  ( min( costHere + findMinPath4(goRight),
-                              costHere + findMinPath4(goDown  ) ) );
+    } else {
+      valueGrid[x][y] = (min(costHere + findMinPath4(goRight),
+          costHere + findMinPath4(goDown)));
+    }
 
     //TODO: debug
-    System.out.println("====printing valueGrid here====");
-    System.out.println("\tx is: " + x + "\t y is: " + y);
-    System.out.println("\tvalue here is: " + valueGrid[x][y]);
+//    System.out.println("====printing valueGrid here====");
+//    System.out.println("\tx is: " + x + "\t y is: " + y);
+//    System.out.println("\tvalue here is: " + valueGrid[x][y]);
     return valueGrid[x][y];
   }
 

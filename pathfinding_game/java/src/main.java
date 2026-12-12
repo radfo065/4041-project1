@@ -14,11 +14,11 @@ public class main {
                           {2, 3, 2, 1},
                           {1, 1, 2, 1},
                           {2, 3, 2, 1}};
-//    int[][] expectat = {{9, 9, 8, 5},
+//    int[][] expected = {{9, 9, 8, 5},
 //                        {8, 8, 5, 3},
 //                        {6, 5, 4, 2},
 //                        {8, 6, 3, 1}};
-    Game pathfindingGame = new Game(testArray);
+    Game pathfindingGame = new Game(testArray2);
     pathfindingGame.play();
 //    playGame(testArray);
   }

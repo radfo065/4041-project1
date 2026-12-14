@@ -17,11 +17,17 @@ public class DijkstraPathFinder {
     correctPath = new int[numNodes]; //max path size
   }
 
+//  public DijkstraPathFinder(int[][] nodes) {
+//    for (int key : nodes)
+//    this.nodes = nodes;
+//    numNodes = nodes.length;
+//    correctPath = new int[numNodes]; //max path size
+//  }
+
   // Meant to be run on weighted graphs
   // assumes start position is 1
   // to navigate from start node 1 to end node 0
   public int[][] findCorrectPath(int[] startPosition) {
-    correctPath = new int[height + width][2]; //maximum path, 2 for coordinate pairs
     //Goal: find min path based on pathCost.
     findMinPath(startPosition); //updates valueGrid variable.
 

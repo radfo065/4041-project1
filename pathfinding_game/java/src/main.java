@@ -1,14 +1,26 @@
+import java.util.Dictionary;
+import java.util.Hashtable;
 import java.util.Scanner;
 
 public class main {
 
   public static void main(String[] argena) {
-    int[][] testArray = {{1, 2, 3},
-                         {1, 2, 1},
-                         {4, 4, 3}};
-//    int[][] expect  = {{8, 8, 7},
-//                       {7, 6, 4},
-//                      {11, 7, 3}};
+    Dictionary<Integer, int[][]> testNodes = new Hashtable<>();
+    //https://www.geeksforgeeks.org/java/java-util-dictionary-class-java/
+    // says it's a hashtable and must be instantiated as thus
+    //order: (key=this node), (from node), (cost)
+    testNodes.put(1, new int[][] {{2, 6}, {3, 2}});
+    testNodes.put(2, new int[][] {{1, 6}, {0, 5}});
+    testNodes.put(3, new int[][] {{1, 2}, {0, 3}});
+    testNodes.put(0, new int[][] {{2, 5}, {3, 3}});
+//    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
+
+    int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
+                          {6, -1, -1, 5}, //-1 for no connection.
+                          {2, -1, -1, 3},
+                          {-1, 5, 3, -1}}; //Dijkstra only runs on positive arrays
+//    int[] expected = {1, 3, 0, 0}; //extra zero because of initialization
+
     int[][] testArray2 = {{1, 1, 3, 2},
                           {2, 3, 2, 1},
                           {1, 1, 2, 1},

@@ -5,29 +5,21 @@ import static java.lang.Math.min;
 
 public class DijkstraPathFinder {
 
-  private LinkedList<String[]> correctPath;
-  private Dictionary nodes;
+//  private LinkedList<String[]> correctPath;
+  private int[] correctPath;
+  private Dictionary<Integer, int[][]> nodes; //several paths to a single node, with different costs
   private int numNodes;
-  private Dictionary visitedList; //-1 for unvisited
+  private Dictionary<Integer, int[]> visitedList; //-1 for unvisited. or not present when unvisited?
 
-  public DijkstraPathFinder(Dictionary nodes) {
+  public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
     this.nodes = nodes;
-    numNodes =
-
-    //old stuff below
-    this.valueGrid = nodes.clone();
-    for (int i = 0; i < nodes.length; i++) { //deep copy
-      this.nodes[i] = nodes[i].clone();
-    }
-    this.height = nodes.length;
-    this.width = nodes[0].length;
+    numNodes = nodes.size();
+    correctPath = new int[numNodes]; //max path size
   }
 
-  // Meant to be run on rectangular matrices,
-  // assumes start position is (0,0)
-  // to navigate from upper left corner (0,0) to lower right corner,
-  // down and right moves only
-  // returns only one correct path, preferring rightward over downward on ties.
+  // Meant to be run on weighted graphs
+  // assumes start position is 1
+  // to navigate from start node 1 to end node 0
   public int[][] findCorrectPath(int[] startPosition) {
     correctPath = new int[height + width][2]; //maximum path, 2 for coordinate pairs
     //Goal: find min path based on pathCost.

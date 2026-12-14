@@ -9,7 +9,8 @@ public class DijkstraPathFinder {
   private int[] correctPath;
   private Dictionary<Integer, int[][]> nodes; //several paths to a single node, with different costs
   private int numNodes;
-  private Dictionary<Integer, int[]> visitedList; //-1 for unvisited. or not present when unvisited?
+  private Dictionary<Integer, int[]> visitedList; //not present when unvisited
+  private LinkedList<int[]> priorityQueue;
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
     this.nodes = nodes;
@@ -27,6 +28,35 @@ public class DijkstraPathFinder {
   // Meant to be run on weighted graphs
   // assumes start position is 1
   // to navigate from start node 1 to end node 0
+  public int[] findCorrectPath() {
+    //start at node 1, selecting cheapest
+    int currentNodeNum = 1;
+    visitedList.put(currentNodeNum, new int[] {-1, 0}); //node 1, from nowhere, no cost.
+    int[][] currentNode = nodes.get(currentNodeNum);
+    int numEdges = currentNode.length;
+    priorityQueue.addFirst(currentNode[0]); //add the first edge to the queue
+    //add the rest of the edges to the queue
+    int getValue = 1;
+    for (int edge = 1; edge < numEdges; edge++) {
+      //note that node structure is edge#, (to, cost)
+      if (currentNode[edge][getValue] < priorityQueue.getFirst()[getValue]) {
+        priorityQueue.addFirst(currentNode[edge]);
+      } else {
+        //cycle through until we find correct spot
+        //because it wasn't the first spot, start at 1
+        for (int index = 1; index < priorityQueue.size(); index++) {
+          if (currentNode[edge][getValue] < priorityQueue.get(index)[getValue]) {
+            priorityQueue.add(index, currentNode[edge]);
+          }
+        }
+      }
+    }
+    while (visitedList.get(0) == null) {
+      //repeat above process, now using the priority queue
+    }
+    return correctPath;
+  }
+
   public int[][] findCorrectPath(int[] startPosition) {
     //Goal: find min path based on pathCost.
     findMinPath(startPosition); //updates valueGrid variable.

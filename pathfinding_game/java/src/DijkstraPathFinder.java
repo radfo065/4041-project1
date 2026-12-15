@@ -34,25 +34,32 @@ public class DijkstraPathFinder {
     visitedList.put(currentNodeNum, new int[] {-1, 0}); //node 1, from nowhere, no cost.
     int[][] currentNode = nodes.get(currentNodeNum);
     int numEdges = currentNode.length;
+    //if there are no outgoing edges from here, abort mission (start node should have connections)
     priorityQueue.addFirst(currentNode[0]); //add the first edge to the queue
     //add the rest of the edges to the queue
-    int getValue = 1;
+    int getNode = 0; //the index to get the node from our edges
+    int getCost = 1; //the index to get the cost from our edges
+
     for (int edge = 1; edge < numEdges; edge++) {
       //note that node structure is edge#, (to, cost)
-      if (currentNode[edge][getValue] < priorityQueue.getFirst()[getValue]) {
+      if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
         priorityQueue.addFirst(currentNode[edge]);
       } else {
         //cycle through until we find correct spot
         //because it wasn't the first spot, start at 1
         for (int index = 1; index < priorityQueue.size(); index++) {
-          if (currentNode[edge][getValue] < priorityQueue.get(index)[getValue]) {
+          if (currentNode[edge][getCost] < priorityQueue.get(index)[getCost]) {
             priorityQueue.add(index, currentNode[edge]);
           }
         }
       }
     }
+    int[] currentEdge;
     while (visitedList.get(0) == null) {
       //repeat above process, now using the priority queue
+      currentEdge = priorityQueue.pop();
+      currentNodeNum = currentEdge[getNode];
+      currentNode = nodes.get(currentNodeNum);
     }
     return correctPath;
   }

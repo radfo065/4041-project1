@@ -33,11 +33,18 @@ public class DijkstraPathFinder {
     int currentNodeNum = 1;
     int getNode = 0; //the index to get the node from our edges
     int getCost = 1; //the index to get the cost from our edges
-    //note that node structure is edge#, (to, cost)
+    //note that node structure is edge#(from), (to, cost)
+    int[][] currentNode;
+    int numEdges;
+    int[] currentEdge = {1, 0};
+    int prevNodeNum = -1; //from "nowhere"
+    boolean thisNodeVisited;
 
-    visitedList.put(currentNodeNum, new int[] {-1, 0}); //node 1, from nowhere, no cost.
-    int[][] currentNode = nodes.get(currentNodeNum);
-    int numEdges = currentNode.length;
+    //node 1, from nowhere, no cost.
+    visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
+    thisNodeVisited = true;
+    currentNode = nodes.get(currentNodeNum);
+    numEdges = currentNode.length;
     //if there are no outgoing edges from here, abort mission (start node should have connections)
     priorityQueue.addFirst(currentNode[0]); //add the first edge to the queue
     //add the rest of the edges to the queue
@@ -56,48 +63,50 @@ public class DijkstraPathFinder {
         }
       }
     }
-    int[] currentEdge;
-    int prevNodeNum;
-    boolean thisNodeVisited = true;
-    while (visitedList.get(0) == null) {
+
+    while (visitedList.get(0) == null) { //while we haven't reached the end node
       //TODO: make sure we don't revisit the same node.
       //consider: peek to check next node, pop (discard) until new node or no more queue
       //consider: pop (retrieve and overwrite) until new node or no more queue
       //repeat above process, now using the priority queue
-      while (!priorityQueue.isEmpty() && thisNodeVisited) { //stop if queue is empty or we haven't visited the node
+      while (thisNodeVisited && !priorityQueue.isEmpty()) {
         currentEdge = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
         prevNodeNum = currentNodeNum;
         currentNodeNum = currentEdge[getNode];
         currentNode = nodes.get(currentNodeNum);
         thisNodeVisited = (visitedList.get(currentEdge[getNode]) != null);
       }
+      //exits: haven't visited this node, and/or pQ is empty
 
-      if (priorityQueue.isEmpty()) { //priority queue *is* allowed to be empty IFF we have a valid node to work with
+      if (priorityQueue.isEmpty() && thisNodeVisited) {
         return new int[] {-1, -1, -1}; //failed to find a path.
       }
 
-      //say we've visited (this node, (from previous, its cost.))
-      visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
+      else {
+        //say we've visited (this node, (from previous, its cost.))
+        visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getCost]});
+        thisNodeVisited = true;
 
-      numEdges = currentNode.length;
-      //add current path cost to outgoing nodes
-      for (int index = 0; index < numEdges; index++) {
-        currentNode[index][getCost] += currentEdge[getCost];
-      }
+        numEdges = currentNode.length;
+        //add current path cost to outgoing nodes
+        for (int index = 0; index < numEdges; index++) {
+          currentNode[index][getCost] += currentEdge[getCost];
+        }
 
-      for (int edge = 0; edge < numEdges; edge++) {
-        if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
-          priorityQueue.addFirst(currentNode[edge]);
-        } else {
-          //cycle through until we find correct spot
-          //because it wasn't the first spot, start at 1
-          for (int index = 1; index < priorityQueue.size(); index++) {
-            if (currentNode[edge][getCost] < priorityQueue.get(index)[getCost]) {
-              priorityQueue.add(index, currentNode[edge]);
+        for (int edge = 0; edge < numEdges; edge++) {
+          if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
+            priorityQueue.addFirst(currentNode[edge]);
+          } else {
+            //cycle through until we find correct spot
+            //because it wasn't the first spot, start at 1
+            for (int index = 1; index < priorityQueue.size(); index++) {
+              if (currentNode[edge][getCost] < priorityQueue.get(index)[getCost]) {
+                priorityQueue.add(index, currentNode[edge]);
+              }
             }
           }
-        }
-      } //end priorityQueue additions
+        } //end priorityQueue additions
+      }
     } //end while loop
     return correctPath;
   }

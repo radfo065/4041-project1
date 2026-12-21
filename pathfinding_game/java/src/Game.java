@@ -1,3 +1,4 @@
+import java.util.Dictionary;
 import java.util.Scanner;
 
 
@@ -34,8 +35,8 @@ public class Game {
       numMoves = 0;
       int[] startPosition = {0, 0};
       playerPosition = startPosition;
-      PathFinder pathFinder = new PathFinder(gameGrid);
-      correctPath = pathFinder.findCorrectPath(startPosition);
+      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
+      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
       int endX = gameGrid.length - 1;
       int endY = gameGrid[0].length - 1;
       endPosition = new int[]{endX, endY};
@@ -121,6 +122,29 @@ public class Game {
         }
       }
       System.out.println(" |");
+    }
+  }
+
+  //displaying a node graph. I recommend something like this:
+  // key1 -> choice2, choice3
+  // key2 -> choice1, choice3
+  // key3 -> choice1, choice2
+  private void displayGraph(Dictionary<Integer, int[][]> input) {
+    int size = input.size(); //nodes 0 through (size-1)
+    int getNode = 0; //the index to get the node from our edges
+    int getCost = 1; //the index to get the cost from our edges
+    int numEdges;
+    int[][] currentNode;
+
+    //note that node structure is edge#(from), (to, cost)
+    for (int currentNodeNum = 0; currentNodeNum < size; currentNodeNum++) {
+      currentNode = input.get(currentNodeNum);
+      numEdges = currentNode.length;
+      System.out.println(currentNodeNum + " ->");
+      for (int edge = 0; edge < numEdges; edge++) {
+        System.out.println("\tTo node: " + currentNode[edge][getNode] +
+            "\tAt cost: " + currentNode[edge][getCost]);
+      }
     }
   }
 

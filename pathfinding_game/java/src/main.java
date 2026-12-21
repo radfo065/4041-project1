@@ -45,7 +45,7 @@ public class main {
       choice = userInput.next();
     }
     if (choice.equals("e")) {
-      Game pathfindingGame = new Game(testArray);
+      Game pathfindingGame = new Game(testArray1);
       pathfindingGame.play();
       userInput.close();
     } else if (choice.equals("m")) {

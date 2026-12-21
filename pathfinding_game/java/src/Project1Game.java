@@ -1,4 +1,3 @@
-import java.util.Dictionary;
 import java.util.Scanner;
 
 
@@ -35,8 +34,8 @@ public class Project1Game {
       numMoves = 0;
       int[] startPosition = {0, 0};
       playerPosition = startPosition;
-      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
-      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
+      PathFinder pathFinder = new PathFinder(gameGrid);
+      correctPath = pathFinder.findCorrectPath(startPosition);
       int endX = gameGrid.length - 1;
       int endY = gameGrid[0].length - 1;
       endPosition = new int[]{endX, endY};
@@ -107,29 +106,6 @@ public class Project1Game {
   }
 
   private void displayGrid(int[][] input, int[] curPosition) {
-    int height = input.length;
-    int width;
-    for (int i = 0; i < height; i++) {
-      System.out.print("| ");
-      width = input[i].length;
-      for (int j = 0; j < width; j++) {
-        if (curPosition[0] == i && curPosition[1] == j) {
-          System.out.print(ANSI_RED + " " + input[i][j] + " " + ANSI_RESET);
-          //thanks to https://www.geeksforgeeks.org/java/how-to-print-colored-text-in-java-console/
-          // for colors
-        } else {
-          System.out.print(" " + input[i][j] + " ");
-        }
-      }
-      System.out.println(" |");
-    }
-  }
-
-  //displaying a node graph. I recommend something like this:
-  // key1 -> choice2, choice3
-  // key2 -> choice1, choice3
-  // key3 -> choice1, choice2
-  private void displayGraph(Dictionary<Integer, int[][]> input, int[] curPosition) {
     int height = input.length;
     int width;
     for (int i = 0; i < height; i++) {

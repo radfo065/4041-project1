@@ -58,15 +58,23 @@ public class DijkstraPathFinder {
     }
     int[] currentEdge;
     int prevNodeNum;
+    boolean thisNodeVisited = true;
     while (visitedList.get(0) == null) {
       //TODO: make sure we don't revisit the same node.
       //consider: peek to check next node, pop (discard) until new node or no more queue
       //consider: pop (retrieve and overwrite) until new node or no more queue
       //repeat above process, now using the priority queue
-      currentEdge = priorityQueue.pop();
-      prevNodeNum = currentNodeNum;
-      currentNodeNum = currentEdge[getNode];
-      currentNode = nodes.get(currentNodeNum);
+      while (!priorityQueue.isEmpty() && thisNodeVisited) { //stop if queue is empty or we haven't visited the node
+        currentEdge = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
+        prevNodeNum = currentNodeNum;
+        currentNodeNum = currentEdge[getNode];
+        currentNode = nodes.get(currentNodeNum);
+        thisNodeVisited = (visitedList.get(currentEdge[getNode]) != null);
+      }
+
+      if (priorityQueue.isEmpty()) { //priority queue *is* allowed to be empty IFF we have a valid node to work with
+        return new int[] {-1, -1, -1}; //failed to find a path.
+      }
 
       //say we've visited (this node, (from previous, its cost.))
       visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
@@ -76,6 +84,7 @@ public class DijkstraPathFinder {
       for (int index = 0; index < numEdges; index++) {
         currentNode[index][getCost] += currentEdge[getCost];
       }
+
       for (int edge = 0; edge < numEdges; edge++) {
         if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
           priorityQueue.addFirst(currentNode[edge]);
@@ -88,8 +97,8 @@ public class DijkstraPathFinder {
             }
           }
         }
-      }
-    }
+      } //end priorityQueue additions
+    } //end while loop
     return correctPath;
   }
 

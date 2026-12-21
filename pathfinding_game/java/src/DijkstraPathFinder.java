@@ -33,7 +33,7 @@ public class DijkstraPathFinder {
     int currentNodeNum = 1;
     int getNode = 0; //the index to get the node from our edges
     int getCost = 1; //the index to get the cost from our edges
-    //note that node structure is edge#(from), (to, cost)
+    //note that node structure is edge#(index), (to, cost)
     int[][] currentNode;
     int numEdges;
     int[] currentEdge = {1, 0};
@@ -123,15 +123,21 @@ public class DijkstraPathFinder {
   }
 
   private void displayGraph(Dictionary<Integer, int[][]> input) {
-    int height = input.length;
-    int width;
-    for (int i = 0; i < height; i++) {
-      System.out.print("| ");
-      width = input[i].length;
-      for (int j = 0; j < width; j++) {
-        System.out.print(" " + input[i][j] + " ");
+    int size = input.size(); //nodes 0 through (size-1)
+    int getNode = 0; //the index to get the node from our edges
+    int getCost = 1; //the index to get the cost from our edges
+    int numEdges;
+    int[][] currentNode;
+
+    //note that node structure is edge#(from), (to, cost)
+    for (int currentNodeNum = 0; currentNodeNum < size; currentNodeNum++) {
+      currentNode = input.get(currentNodeNum);
+      numEdges = currentNode.length;
+      System.out.println(currentNodeNum + " ->");
+      for (int edge = 0; edge < numEdges; edge++) {
+        System.out.println("\tTo node: " + currentNode[edge][getNode] +
+                           "\tAt cost: " + currentNode[edge][getCost]);
       }
-      System.out.println(" |");
     }
   }
 

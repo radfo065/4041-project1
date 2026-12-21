@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class main {
 
   public static void main(String[] argena) {
+
     Dictionary<Integer, int[][]> testNodes = new Hashtable<>();
     //https://www.geeksforgeeks.org/java/java-util-dictionary-class-java/
     // says it's a hashtable and must be instantiated as thus

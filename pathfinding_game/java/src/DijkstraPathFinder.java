@@ -39,10 +39,12 @@ public class DijkstraPathFinder {
     int[] currentEdge = {1, 0};
     int prevNodeNum = -1; //from "nowhere"
     boolean thisNodeVisited;
+    int index = 0;
 
     //node 1, from nowhere, no cost.
     visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
     thisNodeVisited = true;
+    correctPath[index++] = currentNodeNum;
     currentNode = nodes.get(currentNodeNum);
     numEdges = currentNode.length;
     //if there are no outgoing edges from here, abort mission (start node should have connections)
@@ -56,41 +58,39 @@ public class DijkstraPathFinder {
       } else {
         //cycle through until we find correct spot
         //because it wasn't the first spot, start at 1
-        for (int index = 1; index < priorityQueue.size(); index++) {
-          if (currentNode[edge][getCost] < priorityQueue.get(index)[getCost]) {
-            priorityQueue.add(index, currentNode[edge]);
+        for (int idx = 1; idx < priorityQueue.size(); idx++) {
+          if (currentNode[edge][getCost] < priorityQueue.get(idx)[getCost]) {
+            priorityQueue.add(idx, currentNode[edge]);
           }
         }
       }
     }
 
     while (visitedList.get(0) == null) { //while we haven't reached the end node
-      //TODO: make sure we don't revisit the same node.
-      //consider: peek to check next node, pop (discard) until new node or no more queue
-      //consider: pop (retrieve and overwrite) until new node or no more queue
       //repeat above process, now using the priority queue
       while (thisNodeVisited && !priorityQueue.isEmpty()) {
         currentEdge = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
         prevNodeNum = currentNodeNum;
         currentNodeNum = currentEdge[getNode];
         currentNode = nodes.get(currentNodeNum);
-        thisNodeVisited = (visitedList.get(currentEdge[getNode]) != null);
+        thisNodeVisited = (visitedList.get(currentEdge[getNode]) != null); //"have we been to here before?"
       }
       //exits: haven't visited this node, and/or pQ is empty
 
       if (priorityQueue.isEmpty() && thisNodeVisited) {
-        return new int[] {-1, -1, -1}; //failed to find a path.
+        return new int[] {}; //failed to find a path. or {-1, -1, -1}?
       }
 
       else {
         //say we've visited (this node, (from previous, its cost.))
         visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getCost]});
         thisNodeVisited = true;
+        correctPath[index++] = currentNodeNum;
 
         numEdges = currentNode.length;
         //add current path cost to outgoing nodes
-        for (int index = 0; index < numEdges; index++) {
-          currentNode[index][getCost] += currentEdge[getCost];
+        for (int idx = 0; idx < numEdges; idx++) {
+          currentNode[idx][getCost] += currentEdge[getCost];
         }
 
         for (int edge = 0; edge < numEdges; edge++) {
@@ -99,9 +99,9 @@ public class DijkstraPathFinder {
           } else {
             //cycle through until we find correct spot
             //because it wasn't the first spot, start at 1
-            for (int index = 1; index < priorityQueue.size(); index++) {
-              if (currentNode[edge][getCost] < priorityQueue.get(index)[getCost]) {
-                priorityQueue.add(index, currentNode[edge]);
+            for (int idx = 1; idx < priorityQueue.size(); idx++) {
+              if (currentNode[edge][getCost] < priorityQueue.get(idx)[getCost]) {
+                priorityQueue.add(idx, currentNode[edge]);
               }
             }
           }
@@ -111,95 +111,28 @@ public class DijkstraPathFinder {
     return correctPath;
   }
 
-  public int[][] findCorrectPath(int[] startPosition) {
-    //Goal: find min path based on pathCost.
-    findMinPath(startPosition); //updates valueGrid variable.
 
-    //Goal: only add paths to final answer if relevant.
-    int x = startPosition[0];
-    int y = startPosition[1];
-    int index = 0; //location in correctPath to put this part of the path.
-
-    //first step performed before the loop:
-    correctPath[index][0] = x;
-    correctPath[index][1] = y; //these should make [0,0]
-    index++;
-
-    while (x < (height - 1) && y < (width - 1)) {
-      //add to list: look up and left, and choose better number.
-      if (valueGrid[x+1][y] < valueGrid[x][y+1]) {
-        //add bottom, move position down
-        x++;
-        correctPath[index][0] = x;
-        correctPath[index][1] = y;
-        index++;
-      } else {
-        //add right, move position right
-        y++;
-        correctPath[index][0] = x;
-        correctPath[index][1] = y;
-        index++;
-      }
-    }
-    //determine if we need to make a beeline along the edges
-    if (x == (height - 1)) {
-      while(y < (width - 1)) {
-        y++;
-        correctPath[index][0] = x;
-        correctPath[index][1] = y;
-        index++;
-      }
-    }
-    else if (y == (width - 1)) {
-      while(x < (height - 1)) {
-        x++;
-        correctPath[index][0] = x;
-        correctPath[index][1] = y;
-        index++;
-      }
-    }
-    correctPath[index][0] = (height - 1);
-    correctPath[index][1] = (width - 1);
-
-    return correctPath;
-  }
-
-  //Assume we start in top left (0,0), and work to bottom right (row x, column y)
-  public int findMinPath(int[] currentPosition) {
-    //pull x and y from given position
-    int x = currentPosition[0];
-    int y = currentPosition[1];
-    int costHere = inputGrid[x][y]; //grabbing from the original matrix
-    //shortcut names for movement directions
-    int[] goRight = {x, y + 1};
-    int[] goDown = {x + 1, y};
-
-    if (goRight[1] == height && goDown[0]  == width) {
-      valueGrid[x][y] = costHere;
-    } else if (goDown[0]  == width) {
-      valueGrid[x][y] = (costHere + findMinPath(goRight));
-    } else if (goRight[1] == height) {
-      valueGrid[x][y] = (costHere + findMinPath(goDown));
-    } else {
-      valueGrid[x][y] = (min(costHere + findMinPath(goRight),
-          costHere + findMinPath(goDown)));
-    }
-
-    return valueGrid[x][y];
-  }
 
   //vestigial for testing purposes.
-//  private void displayGrid(int[][] input) {
-//    int height = input.length;
-//    int width;
-//    for (int i = 0; i < height; i++) {
-//      System.out.print("| ");
-//      width = input[i].length;
-//      for (int j = 0; j < width; j++) {
-//        System.out.print(" " + input[i][j] + " ");
-//      }
-//      System.out.println(" |");
-//    }
-//  }
+  private void displayPath(int[] input) {
+    int length = input.length;
+    for (int i = 0; i < length-1; i++) {
+      System.out.print(input[i] + " -> ");
+    }
+    System.out.println(input[length-1]);
+  }
+
+  private void displayGraph(Dictionary<Integer, int[][]> input) {
+    int height = input.length;
+    int width;
+    for (int i = 0; i < height; i++) {
+      System.out.print("| ");
+      width = input[i].length;
+      for (int j = 0; j < width; j++) {
+        System.out.print(" " + input[i][j] + " ");
+      }
+      System.out.println(" |");
+    }
+  }
 
 }

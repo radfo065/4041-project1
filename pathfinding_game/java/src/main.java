@@ -21,15 +21,15 @@ public class main {
     testNodes1A.put(2, new int[][] {{0, 5}});
     testNodes1A.put(3, new int[][] {{0, 3}});
     testNodes1A.put(0, new int[][] {});
-//    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
+//    int[] expect  = {1, 3, 0, 0};
 
     Dictionary<Integer, int[][]> testNodes2 = new Hashtable<>();
     //order: (key=this node), (from node), (cost)
-    testNodes2.put(1, new int[][] {{2, 6}, {3, 2}});
-    testNodes2.put(2, new int[][] {{1, 6}, {0, 5}});
-    testNodes2.put(3, new int[][] {{1, 2}, {0, 3}});
-    testNodes2.put(0, new int[][] {{2, 5}, {3, 3}});
-//    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
+    testNodes2.put(1, new int[][] {{2, 5}, {3, 0}});
+    testNodes2.put(2, new int[][] {{1, 5}, {0, 2}});
+    testNodes2.put(3, new int[][] {{1, 0}, {0, 10}});
+    testNodes2.put(0, new int[][] {{2, 2}, {3, 10}});
+//    int[] expect  = {1, 2, 0, 0};
 
     int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
                           {6, -1, -1, 5}, //-1 for no connection.
@@ -72,7 +72,7 @@ public class main {
 //      pathfindingGame.play();
 //      userInput.close();
 //    }
-    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes1A);
+    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes2);
 //    testPathFinder.displayGraph(testNodes1);
     testPathFinder.findCorrectPath();
   }

@@ -8,9 +8,9 @@ public class DijkstraPathFinder {
 
 //  private LinkedList<String[]> correctPath;
   private int[] correctPath;
-  private Dictionary<Integer, int[][]> nodes; //several paths to a single node, with different costs
+  private Dictionary<Integer, int[][]> nodes; //several paths from a single node, with different costs
   private int numNodes;
-  private Dictionary<Integer, int[]> visitedList; //not present when unvisited
+  private Dictionary<Integer, int[]> visitedList; //<node#(to), {(from-node), cost}>. A node is present when visited
   private LinkedList<int[]> priorityQueue;
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
@@ -21,13 +21,6 @@ public class DijkstraPathFinder {
     priorityQueue = new LinkedList<>();
     displayGraph(nodes); //TODO: testing line
   }
-
-//  public DijkstraPathFinder(int[][] nodes) {
-//    for (int key : nodes)
-//    this.nodes = nodes;
-//    numNodes = nodes.length;
-//    correctPath = new int[numNodes]; //max path size
-//  }
 
   // Meant to be run on weighted graphs
   // assumes start position is 1
@@ -48,7 +41,7 @@ public class DijkstraPathFinder {
     //node 1, from nowhere, no cost.
     visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
     thisNodeVisited = true;
-    correctPath[index++] = currentNodeNum;
+//    correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visisted list
     currentNode = nodes.get(currentNodeNum);
     numEdges = currentNode.length;
     if (numEdges < 1) { //if there are no paths from the start node
@@ -91,7 +84,7 @@ public class DijkstraPathFinder {
         //say we've visited (this node, (from previous, its cost.))
         visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getCost]});
         thisNodeVisited = true;
-        correctPath[index++] = currentNodeNum;
+//        correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visisted list
 
         numEdges = currentNode.length;
         //add current path cost to outgoing nodes
@@ -100,7 +93,9 @@ public class DijkstraPathFinder {
         }
 
         for (int edge = 0; edge < numEdges; edge++) {
-          if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
+          if (priorityQueue.isEmpty()) {
+            priorityQueue.addFirst(currentNode[edge]);
+          } else if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
             priorityQueue.addFirst(currentNode[edge]);
           } else {
             //cycle through until we find correct spot
@@ -118,7 +113,22 @@ public class DijkstraPathFinder {
       //finish visiting this nodepriorityQueue.size();
     }
     //end while loop
+
+    //create correctPath
+    currentEdge = visitedList.get(0);
+    correctPath[index++] = currentEdge[getNode];
+    while (currentEdge[getNode] != 1) {
+      currentEdge = visitedList.get(currentEdge[getNode]);
+      correctPath[index++] = currentEdge[getNode];
+    }
+    for (int i = index; i > (index/2); i--){
+      int temp = correctPath[index-i];
+      correctPath[index-i] = correctPath[i];
+      correctPath[i] = temp;
+    }
+
     displayPath(correctPath); //TODO: testing line
+//    displayGraph(visitedList);
     return correctPath;
   }
 

@@ -1,19 +1,34 @@
 import java.util.Dictionary;
 import java.util.Hashtable;
-import java.util.Scanner;
 
 public class main {
 
   public static void main(String[] argena) {
 
-    Dictionary<Integer, int[][]> testNodes = new Hashtable<>();
+    Dictionary<Integer, int[][]> testNodes1 = new Hashtable<>();
     //https://www.geeksforgeeks.org/java/java-util-dictionary-class-java/
     // says it's a hashtable and must be instantiated as thus
     //order: (key=this node), (from node), (cost)
-    testNodes.put(1, new int[][] {{2, 6}, {3, 2}});
-    testNodes.put(2, new int[][] {{1, 6}, {0, 5}});
-    testNodes.put(3, new int[][] {{1, 2}, {0, 3}});
-    testNodes.put(0, new int[][] {{2, 5}, {3, 3}});
+    testNodes1.put(1, new int[][] {{2, 6}, {3, 2}});
+    testNodes1.put(2, new int[][] {{1, 6}, {0, 5}});
+    testNodes1.put(3, new int[][] {{1, 2}, {0, 3}});
+    testNodes1.put(0, new int[][] {{2, 5}, {3, 3}});
+//    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
+
+    Dictionary<Integer, int[][]> testNodes1A = new Hashtable<>(); //directed graph
+    //order: (key=this node), (from node), (cost)
+    testNodes1A.put(1, new int[][] {{2, 6}, {3, 2}});
+    testNodes1A.put(2, new int[][] {{0, 5}});
+    testNodes1A.put(3, new int[][] {{0, 3}});
+    testNodes1A.put(0, new int[][] {});
+//    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
+
+    Dictionary<Integer, int[][]> testNodes2 = new Hashtable<>();
+    //order: (key=this node), (from node), (cost)
+    testNodes2.put(1, new int[][] {{2, 6}, {3, 2}});
+    testNodes2.put(2, new int[][] {{1, 6}, {0, 5}});
+    testNodes2.put(3, new int[][] {{1, 2}, {0, 3}});
+    testNodes2.put(0, new int[][] {{2, 5}, {3, 3}});
 //    int[] expect  = {1, 3, 0, 0}; //extra zero because of initialization
 
     int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
@@ -57,8 +72,8 @@ public class main {
 //      pathfindingGame.play();
 //      userInput.close();
 //    }
-    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes);
-//    testPathFinder.displayGraph(testNodes);
+    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes1A);
+//    testPathFinder.displayGraph(testNodes1);
     testPathFinder.findCorrectPath();
   }
 

@@ -19,6 +19,7 @@ public class DijkstraPathFinder {
     correctPath = new int[numNodes]; //max path size
     visitedList = new Hashtable<>();
     priorityQueue = new LinkedList<>();
+    displayGraph(nodes); //TODO: testing line
   }
 
 //  public DijkstraPathFinder(int[][] nodes) {
@@ -117,7 +118,7 @@ public class DijkstraPathFinder {
       //finish visiting this nodepriorityQueue.size();
     }
     //end while loop
-//    displayPath(correctPath); //TODO: testing line
+    displayPath(correctPath); //TODO: testing line
     return correctPath;
   }
 

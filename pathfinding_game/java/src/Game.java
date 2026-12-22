@@ -28,37 +28,34 @@ public class Game {
   }
 
   public void play() {
-    if (gameGrid.length == 1 && gameGrid[0].length == 1) {
-      System.out.println("start = end. You've made it through the path by being here!");
-    } else {
-      //set up
-      numMoves = 0;
-      int[] startPosition = {0, 0};
-      playerPosition = startPosition;
-      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
-      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
-      int endX = gameGrid.length - 1;
-      int endY = gameGrid[0].length - 1;
-      endPosition = new int[]{endX, endY};
-      userInput = new Scanner(System.in);
-
-      //game start
-      System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
-      while (numLives > 0 && !atEnd) {
-        //run game
-        atEnd = runGame(gameGrid, playerPosition);
-      }
-      if (!(numLives > 0)) {
-        System.out.println("You ran out of lives! Try again?");
-        userInput.close();
-      } else if (atEnd) {
-        System.out.println("You made it on the shortest path! Congratulations!");
-        userInput.close();
-      } else { //consider throwing an actual error(ends program) and catching it here.
-        System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
-        userInput.close();
-      }
-    }
+//    if (gameGrid.length == 1 && gameGrid[0].length == 1) {
+//      System.out.println("start = end. You've made it through the path by being here!");
+//    } else {
+//      //set up
+//      numMoves = 0;
+//      int[] startPosition = {0, 0};
+//      playerPosition = startPosition;
+//      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
+//      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
+//      int endX = gameGrid.length - 1;
+//      int endY = gameGrid[0].length - 1;
+//      endPosition = new int[]{endX, endY};
+//      userInput = new Scanner(System.in);
+//
+//      //game start
+//      System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
+//      while (numLives > 0 && !atEnd) {
+//        //run game
+//        atEnd = runGame(gameGrid, playerPosition);
+//      }
+//      if (!(numLives > 0)) {
+//        System.out.println("You ran out of lives! Try again?");
+//      } else if (atEnd) {
+//        System.out.println("You made it on the shortest path! Congratulations!");
+//      } else { //consider throwing an actual error(ends program) and catching it here.
+//        System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
+//      }
+//    }
   }
 
   //runGame should update a larger shared variable, which can be fed back in for when it is called again

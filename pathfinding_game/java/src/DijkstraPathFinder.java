@@ -1,4 +1,5 @@
 import java.util.Dictionary;
+import java.util.Hashtable;
 import java.util.LinkedList;
 
 import static java.lang.Math.min;
@@ -16,6 +17,8 @@ public class DijkstraPathFinder {
     this.nodes = nodes;
     numNodes = nodes.size();
     correctPath = new int[numNodes]; //max path size
+    visitedList = new Hashtable<>();
+    priorityQueue = new LinkedList<>();
   }
 
 //  public DijkstraPathFinder(int[][] nodes) {
@@ -47,7 +50,9 @@ public class DijkstraPathFinder {
     correctPath[index++] = currentNodeNum;
     currentNode = nodes.get(currentNodeNum);
     numEdges = currentNode.length;
-    //if there are no outgoing edges from here, abort mission (start node should have connections)
+    if (numEdges < 1) { //if there are no paths from the start node
+      return new int[] {}; //failed to find a path. or {-1, -1, -1}?
+    }
     priorityQueue.addFirst(currentNode[0]); //add the first edge to the queue
     //add the rest of the edges to the queue
 
@@ -99,15 +104,20 @@ public class DijkstraPathFinder {
           } else {
             //cycle through until we find correct spot
             //because it wasn't the first spot, start at 1
-            for (int idx = 1; idx < priorityQueue.size(); idx++) {
+            int queueSize = priorityQueue.size();
+            for (int idx = 1; idx < queueSize; idx++) {
               if (currentNode[edge][getCost] < priorityQueue.get(idx)[getCost]) {
                 priorityQueue.add(idx, currentNode[edge]);
               }
             }
           }
-        } //end priorityQueue additions
+        }
+        //end priorityQueue additions
       }
-    } //end while loop
+      //finish visiting this nodepriorityQueue.size();
+    }
+    //end while loop
+//    displayPath(correctPath); //TODO: testing line
     return correctPath;
   }
 
@@ -130,7 +140,7 @@ public class DijkstraPathFinder {
     int[][] currentNode;
 
     //note that node structure is edge#(from), (to, cost)
-    for (int currentNodeNum = 0; currentNodeNum < size; currentNodeNum++) {
+    for (int currentNodeNum = 1; currentNodeNum < size; currentNodeNum++) {
       currentNode = input.get(currentNodeNum);
       numEdges = currentNode.length;
       System.out.println(currentNodeNum + " ->");
@@ -138,6 +148,14 @@ public class DijkstraPathFinder {
         System.out.println("\tTo node: " + currentNode[edge][getNode] +
                            "\tAt cost: " + currentNode[edge][getCost]);
       }
+    }
+    //want the end node, 0, to be displayed last.
+    currentNode = input.get(0);
+    numEdges = currentNode.length;
+    System.out.println(0 + " ->");
+    for (int edge = 0; edge < numEdges; edge++) {
+      System.out.println("\tTo node: " + currentNode[edge][getNode] +
+          "\tAt cost: " + currentNode[edge][getCost]);
     }
   }
 

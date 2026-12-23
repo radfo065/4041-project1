@@ -31,6 +31,14 @@ public class main {
     testNodes2.put(0, new int[][] {{2, 2}, {3, 10}});
 //    int[] expect  = {1, 2, 0, 0};
 
+    Dictionary<Integer, int[][]> testNodes3 = new Hashtable<>();
+    //order: (key=this node), (from node), (cost)
+    testNodes3.put(1, new int[][] {{2, 5}, {3, 0}});
+    testNodes3.put(2, new int[][] {{1, 5}, {3, 1}, {0, 2}});
+    testNodes3.put(3, new int[][] {{1, 0}, {2, 1}, {0, 10}});
+    testNodes3.put(0, new int[][] {{2, 2}, {3, 10}});
+//    int[] expect  = {1, 2, 0, 0};
+
     int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
                           {6, -1, -1, 5}, //-1 for no connection.
                           {2, -1, -1, 3},
@@ -72,7 +80,7 @@ public class main {
 //      pathfindingGame.play();
 //      userInput.close();
 //    }
-    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes2);
+    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes3);
 //    testPathFinder.displayGraph(testNodes1);
     testPathFinder.findCorrectPath();
   }

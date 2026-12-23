@@ -7,11 +7,17 @@ import static java.lang.Math.min;
 public class DijkstraPathFinder {
 
 //  private LinkedList<String[]> correctPath;
+
+  static int getEdgeNode = 0; //the index to get the node from our edges
+  static int getEdgeCost = 1; //the index to get the cost from our edges
+  static int getToNode = 0; //the index to get the node from our queue nodes
+  static int getFromNode = 1; //the index to get the node from our queue nodes
+  static int getPathCost = 2; //the index to get the cost from our queue nodes
   private int[] correctPath;
   private Dictionary<Integer, int[][]> nodes; //several paths from a single node, with different costs
   private int numNodes;
   private Dictionary<Integer, int[]> visitedList; //<node#(to), {(from-node), cost}>. A node is present when visited
-  private LinkedList<int[]> priorityQueue;
+  private LinkedList<int[]> priorityQueue; //{to-node, from-node, cost}
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
     this.nodes = nodes;
@@ -28,82 +34,90 @@ public class DijkstraPathFinder {
   public int[] findCorrectPath() {
     //start at node 1, selecting cheapest
     int currentNodeNum = 1;
-    int getNode = 0; //the index to get the node from our edges
-    int getCost = 1; //the index to get the cost from our edges
     //note that node structure is edge#(index), (to, cost)
     int[][] currentNode;
     int numEdges;
     int[] currentEdge = {1, 0};
     int prevNodeNum = -1; //from "nowhere"
+    int[] queueNode;
     boolean thisNodeVisited;
     int index = 0;
 
     //node 1, from nowhere, no cost.
-    visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getCost]});
+    visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getEdgeCost]});
     thisNodeVisited = true;
-//    correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visisted list
+
     currentNode = nodes.get(currentNodeNum);
     numEdges = currentNode.length;
+
     if (numEdges < 1) { //if there are no paths from the start node
       return new int[] {}; //failed to find a path. or {-1, -1, -1}?
     }
-    priorityQueue.addFirst(currentNode[0]); //add the first edge to the queue
+
+    currentEdge = currentNode[0];
+    //add the first edge to the queue
+    priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
     //add the rest of the edges to the queue
 
     for (int edge = 1; edge < numEdges; edge++) {
       //note that node structure is edge#, (to, cost)
-      if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
-        priorityQueue.addFirst(currentNode[edge]);
+      if (currentNode[edge][getEdgeCost] < priorityQueue.getFirst()[getPathCost]) {
+        currentEdge = currentNode[edge];
+        priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
       } else {
         //cycle through until we find correct spot
         //because it wasn't the first spot, start at 1
         for (int idx = 1; idx < priorityQueue.size(); idx++) {
-          if (currentNode[edge][getCost] < priorityQueue.get(idx)[getCost]) {
-            priorityQueue.add(idx, currentNode[edge]);
+          if (currentNode[edge][getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
+            currentEdge = currentNode[edge];
+            priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
           }
         }
       }
-    }
+    } //finish adding edges from node 1
+    prevNodeNum = currentNodeNum;
 
     while (visitedList.get(0) == null) { //while we haven't reached the end node
       //repeat above process, now using the priority queue
       while (thisNodeVisited && !priorityQueue.isEmpty()) {
-        currentEdge = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
-        prevNodeNum = currentNodeNum;
-        currentNodeNum = currentEdge[getNode];
+        queueNode = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
+        currentEdge[getEdgeNode] = queueNode[1];
+        currentEdge[getEdgeCost] = queueNode[2];
+        //TODO: bug: test3- believes we went to node 2 from node 1, because the earlier edge had node 1.
+        //we actually came from node 3.
+        prevNodeNum = queueNode[0];
+        currentNodeNum = currentEdge[getEdgeNode];
         currentNode = nodes.get(currentNodeNum);
-        thisNodeVisited = (visitedList.get(currentEdge[getNode]) != null); //"have we been to here before?"
+        thisNodeVisited = (visitedList.get(currentEdge[getEdgeNode]) != null); //"have we been to here before?"
       }
       //exits: haven't visited this node, and/or pQ is empty
 
       if (priorityQueue.isEmpty() && thisNodeVisited) {
         return new int[] {}; //failed to find a path. or {-1, -1, -1}?
       }
-
       else {
         //say we've visited (this node, (from previous, its cost.))
-        visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getCost]});
+        visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getEdgeCost]});
         thisNodeVisited = true;
-//        correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visisted list
+//        correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visited list
 
         numEdges = currentNode.length;
         //add current path cost to outgoing nodes
         for (int idx = 0; idx < numEdges; idx++) {
-          currentNode[idx][getCost] += currentEdge[getCost];
+          currentNode[idx][getEdgeCost] += currentEdge[getEdgeCost];
         }
 
         for (int edge = 0; edge < numEdges; edge++) {
-          if (priorityQueue.isEmpty()) {
-            priorityQueue.addFirst(currentNode[edge]);
-          } else if (currentNode[edge][getCost] < priorityQueue.getFirst()[getCost]) {
-            priorityQueue.addFirst(currentNode[edge]);
+          currentEdge = currentNode[edge];
+          if (priorityQueue.isEmpty() || (currentEdge[getEdgeCost] < priorityQueue.getFirst()[getPathCost])) {
+            priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
           } else {
             //cycle through until we find correct spot
             //because it wasn't the first spot, start at 1
             int queueSize = priorityQueue.size();
             for (int idx = 1; idx < queueSize; idx++) {
-              if (currentNode[edge][getCost] < priorityQueue.get(idx)[getCost]) {
-                priorityQueue.add(idx, currentNode[edge]);
+              if (currentEdge[getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
+                priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
               }
             }
           }
@@ -116,10 +130,10 @@ public class DijkstraPathFinder {
 
     //create correctPath
     currentEdge = visitedList.get(0);
-    correctPath[index++] = currentEdge[getNode];
-    while (currentEdge[getNode] != 1) {
-      currentEdge = visitedList.get(currentEdge[getNode]);
-      correctPath[index++] = currentEdge[getNode];
+    correctPath[index++] = currentEdge[getEdgeNode];
+    while (currentEdge[getEdgeNode] != 1) {
+      currentEdge = visitedList.get(currentEdge[getEdgeNode]);
+      correctPath[index++] = currentEdge[getEdgeNode];
     }
     for (int i = index; i > (index/2); i--){
       int temp = correctPath[index-i];

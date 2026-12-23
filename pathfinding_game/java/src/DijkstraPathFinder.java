@@ -104,21 +104,7 @@ public class DijkstraPathFinder {
         }
 
         //TODO: FIX BUG where test4: does not add all of a node's edges to the queue.
-        int queueSize = priorityQueue.size();
-        for (int edge = 0; edge < numEdges; edge++) {
-          currentEdge = currentNode[edge];
-          if (priorityQueue.isEmpty() || (currentEdge[getEdgeCost] < priorityQueue.getFirst()[getPathCost])) {
-            priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
-          } else {
-            //cycle through until we find correct spot
-            //because it wasn't the first spot, start at 1
-            for (int idx = 1; idx < queueSize; idx++) {
-              if (currentEdge[getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
-                priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
-              }
-            }
-          }
-        }
+        addEdgesToPriorityQueue(numEdges, currentNodeNum);
         //end priorityQueue additions
       }
       //finish visiting this nodepriorityQueue.size();
@@ -184,6 +170,26 @@ public class DijkstraPathFinder {
       int temp = correctPath[index-i];
       correctPath[index-i] = correctPath[i];
       correctPath[i] = temp;
+    }
+  }
+
+  private void addEdgesToPriorityQueue(int numEdges, int currentNodeNum) {
+    //TODO: FIX BUG where test4: does not add all of a node's edges to the queue.
+    int queueSize = priorityQueue.size();
+    int[][] currentNode = nodes.get(currentNodeNum);
+    for (int edge = 0; edge < numEdges; edge++) {
+      int [] currentEdge = currentNode[edge];
+      if (priorityQueue.isEmpty() || (currentEdge[getEdgeCost] < priorityQueue.getFirst()[getPathCost])) {
+        priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
+      } else {
+        //cycle through until we find correct spot
+        //because it wasn't the first spot, start at 1
+        for (int idx = 1; idx < queueSize; idx++) {
+          if (currentEdge[getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
+            priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
+          }
+        }
+      }
     }
   }
 

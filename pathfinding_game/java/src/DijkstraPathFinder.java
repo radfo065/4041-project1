@@ -40,7 +40,7 @@ public class DijkstraPathFinder {
     correctPath = new int[numNodes]; //max path size
     visitedList = new Hashtable<>();
     priorityQueue = new LinkedList<>();
-    displayGraph(this.nodes); //TODO: testing line
+//    displayGraph(this.nodes); //TODO: testing line
   }
 
   // Meant to be run on weighted graphs

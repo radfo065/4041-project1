@@ -103,9 +103,10 @@ public class main {
 //    }
 //    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes4);
 //    testPathFinder.findCorrectPath();
-    Game pathfindingGame = new Game(testNodes4);
+    Game pathfindingGame = new Game(testNodes5);
     pathfindingGame.play();
   }
 
 }
-//thanks to w3schools for continued useful information on Java code
+//thanks to W3Schools for continued useful information on Java code
+//thank you to Oracle for maintaining documentation on Java code

@@ -15,7 +15,6 @@ public class Game {
   private Dictionary<Integer, int[][]> gameNodes;
   private int numLives = 3; //arbitrary default 3 lives
   private boolean atEnd = false;
-  private int[] endPosition;
   private int numMoves;
   private Scanner userInput;
 
@@ -87,12 +86,15 @@ public class Game {
       System.out.println(ANSI_RED + "Incorrect move! That's not the shortest path" + ANSI_RESET);
     }
 
-    //TODO: three testing lines
-    System.out.print("Your path so far: ");
-    displayPath(playerPath);
-    displayPath(correctPath);
-    System.out.println(playerPath.equals(correctPath));
-    return playerPath.equals(correctPath);
+    System.out.print(ANSI_YELLOW + "Your path so far: " + ANSI_RESET);
+    displayPlayerPath(playerPath);
+    boolean samePath = true;
+    for (int i = 0;  i < correctPath.length; i++) {
+      if (playerPath[i] != correctPath[i]) {
+        samePath = false;
+      }
+    }
+    return (samePath && (moveDirection == 0));
   }
 
 
@@ -135,12 +137,12 @@ public class Game {
     }
   }
 
-  private void displayPath(int[] input) {
-    int length = input.length;
-    for (int i = 0; i < length-1; i++) {
+  //for use with playerPath
+  private void displayPlayerPath(int[] input) {
+    for (int i = 0; i < numMoves; i++) {
       System.out.print(input[i] + " -> ");
     }
-    System.out.println(input[length-1]);
+    System.out.println(input[numMoves]);
   }
 
 }

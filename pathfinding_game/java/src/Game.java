@@ -8,7 +8,8 @@ public class Game {
   public static final String ANSI_RED = "\u001B[31m";
   public static final String ANSI_YELLOW = "\u001B[33m";
   public static final String ANSI_RESET = "\u001B[37m";
-
+  //thanks to https://www.geeksforgeeks.org/java/how-to-print-colored-text-in-java-console/
+  // for console print colors
   private int[] correctPath;
   private int[] playerPath;
   private Dictionary<Integer, int[][]> gameNodes;
@@ -35,6 +36,7 @@ public class Game {
     DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameNodes);
     correctPath = DijkstraPathFinder.findCorrectPath();
     playerPath = new int[correctPath.length];
+    playerPath[0] = 1; //all players start on node 1, the start node.
     userInput = new Scanner(System.in);
 
     //game start
@@ -92,24 +94,6 @@ public class Game {
     return playerPath.equals(correctPath);
   }
 
-  private void displayGrid(int[][] input, int[] curPosition) {
-    int height = input.length;
-    int width;
-    for (int i = 0; i < height; i++) {
-      System.out.print("| ");
-      width = input[i].length;
-      for (int j = 0; j < width; j++) {
-        if (curPosition[0] == i && curPosition[1] == j) {
-          System.out.print(ANSI_RED + " " + input[i][j] + " " + ANSI_RESET);
-          //thanks to https://www.geeksforgeeks.org/java/how-to-print-colored-text-in-java-console/
-          // for colors
-        } else {
-          System.out.print(" " + input[i][j] + " ");
-        }
-      }
-      System.out.println(" |");
-    }
-  }
 
   //displaying a node graph. I recommend something like this:
   // key1 -> choice2, choice3
@@ -123,7 +107,7 @@ public class Game {
     int[][] currentNode;
 
     //note that node structure is edge#(from), (to, cost)
-    for (int currentNodeNum = 0; currentNodeNum < size; currentNodeNum++) {
+    for (int currentNodeNum = 1; currentNodeNum < size; currentNodeNum++) {
       currentNode = input.get(currentNodeNum);
       numEdges = currentNode.length;
       if (currentNodeNum == playerPath[numMoves]) {
@@ -139,6 +123,14 @@ public class Game {
               "\tAt cost: " + currentNode[edge][getCost]);
         }
       }
+    }
+    //want the end node, 0, to be displayed last.
+    currentNode = input.get(0);
+    numEdges = currentNode.length;
+    System.out.println(0 + " ->");
+    for (int edge = 0; edge < numEdges; edge++) {
+      System.out.println("\tTo node: " + currentNode[edge][getNode] +
+          "\tAt cost: " + currentNode[edge][getCost]);
     }
   }
 

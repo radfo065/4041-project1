@@ -1,4 +1,5 @@
 import java.util.Dictionary;
+import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.LinkedList;
 
@@ -20,12 +21,19 @@ public class DijkstraPathFinder {
   private LinkedList<int[]> priorityQueue; //{to-node, from-node, cost}
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
-    this.nodes = nodes;
+    this.nodes = nodes.clone();
+    //need to clone nodes because we're changing it.
+    Enumeration<Integer> keys = nodes.keys();
+
+    for (Integer key = keys.nextElement(); keys.hasMoreElements(); key = keys.nextElement()) {
+
+      this.nodes.put(key, nodes.get(key));
+    }
     numNodes = nodes.size();
     correctPath = new int[numNodes]; //max path size
     visitedList = new Hashtable<>();
     priorityQueue = new LinkedList<>();
-    displayGraph(nodes); //TODO: testing line
+//    displayGraph(nodes); //TODO: testing line
   }
 
   // Meant to be run on weighted graphs
@@ -113,8 +121,8 @@ public class DijkstraPathFinder {
     //create correctPath
     buildCorrectPath();
 
-    displayPath(correctPath); //TODO: testing line
-//    displayGraph(visitedList);
+//    displayPath(correctPath); //TODO: testing line
+//    displayGraph(visitedList); //TODO: testing line
     return correctPath;
   }
 

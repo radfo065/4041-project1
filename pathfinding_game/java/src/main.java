@@ -102,8 +102,9 @@ public class main {
 //      userInput.close();
 //    }
 //    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes4);
-    Game pathfindingGame = new Game(testNodes4);
 //    testPathFinder.findCorrectPath();
+    Game pathfindingGame = new Game(testNodes4);
+    pathfindingGame.play();
   }
 
 }

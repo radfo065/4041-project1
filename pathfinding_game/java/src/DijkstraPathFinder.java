@@ -103,7 +103,6 @@ public class DijkstraPathFinder {
           currentNode[idx][getEdgeCost] += currentEdge[getEdgeCost];
         }
 
-        //TODO: FIX BUG where test4: does not add all of a node's edges to the queue.
         addEdgesToPriorityQueue(numEdges, currentNodeNum);
         //end priorityQueue additions
       }
@@ -174,20 +173,25 @@ public class DijkstraPathFinder {
   }
 
   private void addEdgesToPriorityQueue(int numEdges, int currentNodeNum) {
-    //TODO: FIX BUG where test4: does not add all of a node's edges to the queue.
-    int queueSize = priorityQueue.size();
     int[][] currentNode = nodes.get(currentNodeNum);
     for (int edge = 0; edge < numEdges; edge++) {
-      int [] currentEdge = currentNode[edge];
+      int[] currentEdge = currentNode[edge];
       if (priorityQueue.isEmpty() || (currentEdge[getEdgeCost] < priorityQueue.getFirst()[getPathCost])) {
         priorityQueue.addFirst(new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
       } else {
+        boolean addedToQueue = false;
         //cycle through until we find correct spot
         //because it wasn't the first spot, start at 1
+        int queueSize = priorityQueue.size();
         for (int idx = 1; idx < queueSize; idx++) {
           if (currentEdge[getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
             priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
+            addedToQueue = true;
+            idx = queueSize; //functions as a break. prevents doubling.
           }
+        }
+        if (!addedToQueue) {
+          priorityQueue.add(queueSize, new int[]{currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
         }
       }
     }

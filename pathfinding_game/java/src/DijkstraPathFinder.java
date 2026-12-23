@@ -21,6 +21,7 @@ public class DijkstraPathFinder {
   private LinkedList<int[]> priorityQueue; //{to-node, from-node, cost}
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
+    this.nodes = new Hashtable<>();
     //need to clone nodes because we're changing it.
     Enumeration<Integer> keys = nodes.keys();
     int[][] edges;

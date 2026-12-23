@@ -55,17 +55,26 @@ public class Game {
 
   //runGame should update a larger shared variable, which can be fed back in for when it is called again
   //returns if we're at the end of the game
-  private boolean runGame(Dictionary<Integer, int[][]> gameNodes) {
+  private boolean runGame() {
     displayGraph(gameNodes);
     System.out.println("Traverse the graph!\n" +
         "Move to another node based on the available edges listed above!\n");
     int moveDirection = userInput.nextInt();
+    //validate the input
     boolean validNode = false;
-    int numEdges =
-    while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){ //while not of the available nodes
+    int[][] currentNode = gameNodes.get(playerPath[numMoves]);
+    int numEdges = currentNode.length;
+    int getNextNode = 0;
+    for (int i = 0; (i < numEdges && !validNode); i++) {
+      validNode = (moveDirection == currentNode[i][getNextNode]);
+    }
+    while (!validNode){ //while not of the available nodes
       System.out.println("[Invalid input]\nPlease select a node connected to node " +
           playerPath[numMoves] + ".\n");
       moveDirection = userInput.nextInt();
+      for (int i = 0; (i < numEdges && !validNode); i++) {
+        validNode = (moveDirection == currentNode[i][getNextNode]);
+      }
     }
 
     //check that this is the correct move. If so, update the playerPath

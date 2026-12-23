@@ -41,7 +41,6 @@ public class DijkstraPathFinder {
     int prevNodeNum = -1; //from "nowhere"
     int[] queueNode;
     boolean thisNodeVisited;
-    int index = 0;
 
     //node 1, from nowhere, no cost.
     visitedList.put(currentNodeNum, new int[] {prevNodeNum, currentEdge[getEdgeCost]});
@@ -81,10 +80,8 @@ public class DijkstraPathFinder {
       //repeat above process, now using the priority queue
       while (thisNodeVisited && !priorityQueue.isEmpty()) {
         queueNode = priorityQueue.pop(); //is there a difference between "pop" and "remove"?
-        currentEdge[getEdgeNode] = queueNode[1];
-        currentEdge[getEdgeCost] = queueNode[2];
-        //TODO: bug: test3- believes we went to node 2 from node 1, because the earlier edge had node 1.
-        //we actually came from node 3.
+        currentEdge[getEdgeNode] = queueNode[getFromNode];
+        currentEdge[getEdgeCost] = queueNode[getPathCost];
         prevNodeNum = queueNode[0];
         currentNodeNum = currentEdge[getEdgeNode];
         currentNode = nodes.get(currentNodeNum);
@@ -99,7 +96,6 @@ public class DijkstraPathFinder {
         //say we've visited (this node, (from previous, its cost.))
         visitedList.put(currentNodeNum, new int[]{prevNodeNum, currentEdge[getEdgeCost]});
         thisNodeVisited = true;
-//        correctPath[index++] = currentNodeNum;//TODO: actually, build this later based on visited list
 
         numEdges = currentNode.length;
         //add current path cost to outgoing nodes
@@ -107,6 +103,8 @@ public class DijkstraPathFinder {
           currentNode[idx][getEdgeCost] += currentEdge[getEdgeCost];
         }
 
+        //TODO: FIX BUG where test4: does not add all of a node's edges to the queue.
+        int queueSize = priorityQueue.size();
         for (int edge = 0; edge < numEdges; edge++) {
           currentEdge = currentNode[edge];
           if (priorityQueue.isEmpty() || (currentEdge[getEdgeCost] < priorityQueue.getFirst()[getPathCost])) {
@@ -114,7 +112,6 @@ public class DijkstraPathFinder {
           } else {
             //cycle through until we find correct spot
             //because it wasn't the first spot, start at 1
-            int queueSize = priorityQueue.size();
             for (int idx = 1; idx < queueSize; idx++) {
               if (currentEdge[getEdgeCost] < priorityQueue.get(idx)[getPathCost]) {
                 priorityQueue.add(idx, new int[] {currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
@@ -129,17 +126,7 @@ public class DijkstraPathFinder {
     //end while loop
 
     //create correctPath
-    currentEdge = visitedList.get(0);
-    correctPath[index++] = currentEdge[getEdgeNode];
-    while (currentEdge[getEdgeNode] != 1) {
-      currentEdge = visitedList.get(currentEdge[getEdgeNode]);
-      correctPath[index++] = currentEdge[getEdgeNode];
-    }
-    for (int i = index; i > (index/2); i--){
-      int temp = correctPath[index-i];
-      correctPath[index-i] = correctPath[i];
-      correctPath[i] = temp;
-    }
+    buildCorrectPath();
 
     displayPath(correctPath); //TODO: testing line
 //    displayGraph(visitedList);
@@ -181,6 +168,22 @@ public class DijkstraPathFinder {
     for (int edge = 0; edge < numEdges; edge++) {
       System.out.println("\tTo node: " + currentNode[edge][getNode] +
           "\tAt cost: " + currentNode[edge][getCost]);
+    }
+  }
+
+  private void buildCorrectPath() {
+    int index = 0;
+    int[] currentEdge = visitedList.get(0);
+    correctPath[index++] = currentEdge[getEdgeNode];
+    while (currentEdge[getEdgeNode] != 1) {
+      currentEdge = visitedList.get(currentEdge[getEdgeNode]);
+      correctPath[index++] = currentEdge[getEdgeNode];
+    }
+    index--; //index now holds the last spot of valid data.
+    for (int i = index; i > (index/2); i--){
+      int temp = correctPath[index-i];
+      correctPath[index-i] = correctPath[i];
+      correctPath[i] = temp;
     }
   }
 

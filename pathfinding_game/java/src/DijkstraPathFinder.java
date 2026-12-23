@@ -21,13 +21,17 @@ public class DijkstraPathFinder {
   private LinkedList<int[]> priorityQueue; //{to-node, from-node, cost}
 
   public DijkstraPathFinder(Dictionary<Integer, int[][]> nodes) {
-    this.nodes = nodes.clone();
     //need to clone nodes because we're changing it.
     Enumeration<Integer> keys = nodes.keys();
-
+    int[][] edges;
+    int[][] edgesClone;
     for (Integer key = keys.nextElement(); keys.hasMoreElements(); key = keys.nextElement()) {
-
-      this.nodes.put(key, nodes.get(key));
+      edges = nodes.get(key);
+      edgesClone = edges.clone(); //clone outer
+      for (int i = 0; i < edgesClone.length; i++) {
+        edgesClone[i] = edges[i].clone(); //clone inner
+      }
+      this.nodes.put(key, edgesClone); //set into our clone Dictionary
     }
     numNodes = nodes.size();
     correctPath = new int[numNodes]; //max path size

@@ -7,63 +7,61 @@ public class Game {
 
   public static final String ANSI_RED = "\u001B[31m";
   public static final String ANSI_RESET = "\u001B[37m";
-  private int[] playerPosition;
-  private int[][] correctPath;
-  private int[][] gameGrid;
+
+  private int[] correctPath;
+  private int[] playerPath;
+  private Dictionary<Integer, int[][]> gameNodes;
   private int numLives = 3; //arbitrary default 3 lives
   private boolean atEnd = false;
   private int[] endPosition;
   private int numMoves;
   private Scanner userInput;
 
-  public Game(int[][] gameGrid) {
-    if (gameGrid != null) {
-      this.gameGrid = gameGrid.clone();
-      for (int i = 0; i < gameGrid.length; i++) { //deep copy
-        this.gameGrid[i] = gameGrid[i].clone();
-      }
-    } else {
-      System.out.println("Can't play Pathfinding on a null matrix!");
+  public Game(Dictionary<Integer, int[][]> gameNodes) {
+    this.gameNodes = gameNodes;
+    if (gameNodes == null) {
+      System.out.println("Can't play Pathfinding on a null graph!");
     }
   }
 
+
+  //numMoves tracks which position of the array we should be comparing.
+  //player starts at node 1. (This is at index 0 of correctPath)
+  //
   public void play() {
-//    if (gameGrid.length == 1 && gameGrid[0].length == 1) {
-//      System.out.println("start = end. You've made it through the path by being here!");
-//    } else {
-//      //set up
-//      numMoves = 0;
-//      int[] startPosition = {0, 0};
-//      playerPosition = startPosition;
-//      DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameGrid);
-//      correctPath = DijkstraPathFinder.findCorrectPath(startPosition);
-//      int endX = gameGrid.length - 1;
-//      int endY = gameGrid[0].length - 1;
-//      endPosition = new int[]{endX, endY};
-//      userInput = new Scanner(System.in);
-//
-//      //game start
-//      System.out.println("Welcome to Pathfinding!\nTry to navigate through the shortest path with 3 lives!\n");
-//      while (numLives > 0 && !atEnd) {
-//        //run game
-//        atEnd = runGame(gameGrid, playerPosition);
-//      }
-//      if (!(numLives > 0)) {
-//        System.out.println("You ran out of lives! Try again?");
-//      } else if (atEnd) {
-//        System.out.println("You made it on the shortest path! Congratulations!");
-//      } else { //consider throwing an actual error(ends program) and catching it here.
-//        System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
-//      }
-//    }
+    //set up
+    numMoves = 0;
+    int[] startPosition = {0, 0};
+    playerPosition = startPosition;
+    DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameNodes);
+    correctPath = DijkstraPathFinder.findCorrectPath();
+    int endX = gameNodes.length - 1;
+    int endY = gameNodes[0].length - 1;
+    endPosition = new int[]{endX, endY};
+    userInput = new Scanner(System.in);
+
+    //game start
+    System.out.println("Welcome to Pathfinding -- Dijkstra's Version!\n" +
+        "Try to navigate through the shortest path with 3 lives!\n");
+    while (numLives > 0 && !atEnd) {
+      //run game
+      atEnd = runGame(gameNodes, playerPosition);
+    }
+    if (!(numLives > 0)) {
+      System.out.println("You ran out of lives! Try again?");
+    } else if (atEnd) {
+      System.out.println("You made it on the shortest path! Congratulations!");
+    } else { //consider throwing an actual error(ends program) and catching it here.
+      System.out.println("Error - Undefined behavior: still have lives and not at end of matrix");
+    }
   }
 
   //runGame should update a larger shared variable, which can be fed back in for when it is called again
   //prompts user to make a down or right move
   //updates current position
   //returns if we're at the end of the game
-  private boolean runGame(int[][] gameGrid, int[] curPosition) {
-    displayGrid(gameGrid, curPosition);
+  private boolean runGame(int[][] gameNodes, int[] curPosition) {
+    displayGrid(gameNodes, curPosition);
     System.out.println("Traverse the grid! Move down or right, WASD\n");
     String moveDirection = userInput.next();
     while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){
@@ -96,11 +94,7 @@ public class Game {
       }
     }
 
-    if (endPosition[0] == curPosition[0] && endPosition[1] == curPosition[1]) { //can I do .equals? or not good enough?
-      return true;
-    } else {
-      return false;
-    }
+    return playerPath.equals(correctPath);
   }
 
   private void displayGrid(int[][] input, int[] curPosition) {
@@ -143,6 +137,14 @@ public class Game {
             "\tAt cost: " + currentNode[edge][getCost]);
       }
     }
+  }
+
+  private void displayPath(int[] input) {
+    int length = input.length;
+    for (int i = 0; i < length-1; i++) {
+      System.out.print(input[i] + " -> ");
+    }
+    System.out.println(input[length-1]);
   }
 
 }

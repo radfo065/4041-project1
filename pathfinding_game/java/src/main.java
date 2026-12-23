@@ -50,6 +50,16 @@ public class main {
     testNodes4.put(0, new int[][] {{5, 7}, {6, 4}});
 //    int[] expect  = {1, 4, 3, 6, 0, 0, 0};
 
+    Dictionary<Integer, int[][]> testNodes5 = new Hashtable<>(); //directed graph
+    //order: (key=this node), (from node), (cost)
+    testNodes5.put(1, new int[][] {{2, 5}, {3, 2}});
+    testNodes5.put(2, new int[][] {{3, 1}, {4, 4}});
+    testNodes5.put(3, new int[][] {{5, 2}});
+    testNodes5.put(4, new int[][] {{0, 3}});
+    testNodes5.put(5, new int[][] {{4, 7}, {0, 9}});
+    testNodes5.put(0, new int[][] {});
+//    int[] expect  = {1, 4, 3, 6, 0, 0, 0};
+
     int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
                           {6, -1, -1, 5}, //-1 for no connection.
                           {2, -1, -1, 3},
@@ -79,21 +89,21 @@ public class main {
 //      choice = userInput.next();
 //    }
 //    if (choice.equals("e")) {
-//      Game pathfindingGame = new Game(testArray1);
+//      Game pathfindingGame = new Project1Game(testArray1);
 //      pathfindingGame.play();
 //      userInput.close();
 //    } else if (choice.equals("m")) {
-//      Game pathfindingGame = new Game(testArray2);
+//      Game pathfindingGame = new Project1Game(testArray2);
 //      pathfindingGame.play();
 //      userInput.close();
 //    } else {
-//      Game pathfindingGame = new Game(testArray3);
+//      Game pathfindingGame = new Project1Game(testArray3);
 //      pathfindingGame.play();
 //      userInput.close();
 //    }
-    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes4);
-//    testPathFinder.displayGraph(testNodes1);
-    testPathFinder.findCorrectPath();
+//    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes4);
+    Game pathfindingGame = new Game(testNodes4);
+//    testPathFinder.findCorrectPath();
   }
 
 }

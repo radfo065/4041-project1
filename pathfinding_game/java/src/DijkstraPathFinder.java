@@ -119,43 +119,6 @@ public class DijkstraPathFinder {
   }
 
 
-
-  //vestigial for testing purposes.
-  private void displayPath(int[] input) {
-    int length = input.length;
-    for (int i = 0; i < length-1; i++) {
-      System.out.print(input[i] + " -> ");
-    }
-    System.out.println(input[length-1]);
-  }
-
-  private void displayGraph(Dictionary<Integer, int[][]> input) {
-    int size = input.size(); //nodes 0 through (size-1)
-    int getNode = 0; //the index to get the node from our edges
-    int getCost = 1; //the index to get the cost from our edges
-    int numEdges;
-    int[][] currentNode;
-
-    //note that node structure is edge#(from), (to, cost)
-    for (int currentNodeNum = 1; currentNodeNum < size; currentNodeNum++) {
-      currentNode = input.get(currentNodeNum);
-      numEdges = currentNode.length;
-      System.out.println(currentNodeNum + " ->");
-      for (int edge = 0; edge < numEdges; edge++) {
-        System.out.println("\tTo node: " + currentNode[edge][getNode] +
-                           "\tAt cost: " + currentNode[edge][getCost]);
-      }
-    }
-    //want the end node, 0, to be displayed last.
-    currentNode = input.get(0);
-    numEdges = currentNode.length;
-    System.out.println(0 + " ->");
-    for (int edge = 0; edge < numEdges; edge++) {
-      System.out.println("\tTo node: " + currentNode[edge][getNode] +
-          "\tAt cost: " + currentNode[edge][getCost]);
-    }
-  }
-
   private void buildCorrectPath() {
     int index = 0;
     int[] currentEdge = visitedList.get(0);
@@ -194,6 +157,43 @@ public class DijkstraPathFinder {
           priorityQueue.add(queueSize, new int[]{currentNodeNum, currentEdge[getEdgeNode], currentEdge[getEdgeCost]});
         }
       }
+    }
+  }
+
+
+  //vestigial for testing purposes.
+  private void displayPath(int[] input) {
+    int length = input.length;
+    for (int i = 0; i < length-1; i++) {
+      System.out.print(input[i] + " -> ");
+    }
+    System.out.println(input[length-1]);
+  }
+
+  private void displayGraph(Dictionary<Integer, int[][]> input) {
+    int size = input.size(); //nodes 0 through (size-1)
+    int getNode = 0; //the index to get the node from our edges
+    int getCost = 1; //the index to get the cost from our edges
+    int numEdges;
+    int[][] currentNode;
+
+    //note that node structure is edge#(from), (to, cost)
+    for (int currentNodeNum = 1; currentNodeNum < size; currentNodeNum++) {
+      currentNode = input.get(currentNodeNum);
+      numEdges = currentNode.length;
+      System.out.println(currentNodeNum + " ->");
+      for (int edge = 0; edge < numEdges; edge++) {
+        System.out.println("\tTo node: " + currentNode[edge][getNode] +
+                           "\tAt cost: " + currentNode[edge][getCost]);
+      }
+    }
+    //want the end node, 0, to be displayed last.
+    currentNode = input.get(0);
+    numEdges = currentNode.length;
+    System.out.println(0 + " ->");
+    for (int edge = 0; edge < numEdges; edge++) {
+      System.out.println("\tTo node: " + currentNode[edge][getNode] +
+          "\tAt cost: " + currentNode[edge][getCost]);
     }
   }
 

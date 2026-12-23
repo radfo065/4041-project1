@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Game {
 
   public static final String ANSI_RED = "\u001B[31m";
+  public static final String ANSI_YELLOW = "\u001B[33m";
   public static final String ANSI_RESET = "\u001B[37m";
 
   private int[] correctPath;
@@ -31,21 +32,17 @@ public class Game {
   public void play() {
     //set up
     numMoves = 0;
-    int[] startPosition = {0, 0};
-    playerPosition = startPosition;
     DijkstraPathFinder DijkstraPathFinder = new DijkstraPathFinder(gameNodes);
     correctPath = DijkstraPathFinder.findCorrectPath();
-    int endX = gameNodes.length - 1;
-    int endY = gameNodes[0].length - 1;
-    endPosition = new int[]{endX, endY};
+    playerPath = new int[correctPath.length];
     userInput = new Scanner(System.in);
 
     //game start
     System.out.println("Welcome to Pathfinding -- Dijkstra's Version!\n" +
-        "Try to navigate through the shortest path with 3 lives!\n");
+        "Try to navigate through the shortest path from node 1 to node 0 with 3 lives!\n");
     while (numLives > 0 && !atEnd) {
       //run game
-      atEnd = runGame(gameNodes, playerPosition);
+      atEnd = runGame();
     }
     if (!(numLives > 0)) {
       System.out.println("You ran out of lives! Try again?");
@@ -57,43 +54,32 @@ public class Game {
   }
 
   //runGame should update a larger shared variable, which can be fed back in for when it is called again
-  //prompts user to make a down or right move
-  //updates current position
   //returns if we're at the end of the game
-  private boolean runGame(int[][] gameNodes, int[] curPosition) {
-    displayGrid(gameNodes, curPosition);
-    System.out.println("Traverse the grid! Move down or right, WASD\n");
-    String moveDirection = userInput.next();
-    while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){
-      System.out.println("[Invalid input]\nUse WASD (s or d) to move down or right.\n");
-      moveDirection = userInput.next();
-    }
-    int x = curPosition[0];
-    int y = curPosition[1];
-
-    //if we went down, change curPosition x+1
-    //also, check that we're not escaping the grid
-    if (moveDirection.equals("s")) {
-      if (correctPath[numMoves + 1][0] == (x + 1) && correctPath[numMoves + 1][1] == y) {
-        curPosition[0]++;
-        numMoves++;
-      } else {
-        numLives--;
-        System.out.println("Incorrect move! That's not the shortest path");
-      }
-    }
-    //if we went right, change curPosition y+1
-    //also, check that we're not escaping the grid
-    else if (moveDirection.equals("d")) {
-      if (correctPath[numMoves + 1][0] == x && correctPath[numMoves + 1][1] == (y + 1)) {
-        curPosition[1]++;
-        numMoves++;
-      } else {
-        numLives--;
-        System.out.println(ANSI_RED + "\nIncorrect move! That's not the shortest path.\n\n" + ANSI_RESET);
-      }
+  private boolean runGame(Dictionary<Integer, int[][]> gameNodes) {
+    displayGraph(gameNodes);
+    System.out.println("Traverse the graph!\n" +
+        "Move to another node based on the available edges listed above!\n");
+    int moveDirection = userInput.nextInt();
+    boolean validNode = false;
+    int numEdges =
+    while (!(moveDirection.equals("d")) && !(moveDirection.equals("s"))){ //while not of the available nodes
+      System.out.println("[Invalid input]\nPlease select a node connected to node " +
+          playerPath[numMoves] + ".\n");
+      moveDirection = userInput.nextInt();
     }
 
+    //check that this is the correct move. If so, update the playerPath
+    if (correctPath[numMoves + 1] == moveDirection) {
+      playerPath[++numMoves] = moveDirection;
+    } else {
+      numLives--;
+      System.out.println("Incorrect move! That's not the shortest path");
+    }
+
+    //TODO: three testing lines
+    displayPath(playerPath);
+    displayPath(correctPath);
+    System.out.println(playerPath.equals(correctPath));
     return playerPath.equals(correctPath);
   }
 
@@ -131,10 +117,18 @@ public class Game {
     for (int currentNodeNum = 0; currentNodeNum < size; currentNodeNum++) {
       currentNode = input.get(currentNodeNum);
       numEdges = currentNode.length;
-      System.out.println(currentNodeNum + " ->");
-      for (int edge = 0; edge < numEdges; edge++) {
-        System.out.println("\tTo node: " + currentNode[edge][getNode] +
-            "\tAt cost: " + currentNode[edge][getCost]);
+      if (currentNodeNum == playerPath[numMoves]) {
+        System.out.println(ANSI_RED + currentNodeNum + " ->" + ANSI_RESET);
+        for (int edge = 0; edge < numEdges; edge++) {
+          System.out.println(ANSI_YELLOW + "\tTo node: " + currentNode[edge][getNode] +
+              "\tAt cost: " + currentNode[edge][getCost] + ANSI_RESET);
+        }
+      } else {
+        System.out.println(currentNodeNum + " ->");
+        for (int edge = 0; edge < numEdges; edge++) {
+          System.out.println("\tTo node: " + currentNode[edge][getNode] +
+              "\tAt cost: " + currentNode[edge][getCost]);
+        }
       }
     }
   }

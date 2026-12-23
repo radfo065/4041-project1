@@ -84,10 +84,11 @@ public class Game {
       playerPath[++numMoves] = moveDirection;
     } else {
       numLives--;
-      System.out.println("Incorrect move! That's not the shortest path");
+      System.out.println(ANSI_RED + "Incorrect move! That's not the shortest path" + ANSI_RESET);
     }
 
     //TODO: three testing lines
+    System.out.print("Your path so far: ");
     displayPath(playerPath);
     displayPath(correctPath);
     System.out.println(playerPath.equals(correctPath));

@@ -26,7 +26,9 @@ public class DijkstraPathFinder {
     Enumeration<Integer> keys = nodes.keys();
     int[][] edges;
     int[][] edgesClone;
-    for (Integer key = keys.nextElement(); keys.hasMoreElements(); key = keys.nextElement()) {
+    Integer key;
+    while (keys.hasMoreElements()) {
+      key = keys.nextElement();
       edges = nodes.get(key);
       edgesClone = edges.clone(); //clone outer
       for (int i = 0; i < edgesClone.length; i++) {
@@ -34,11 +36,11 @@ public class DijkstraPathFinder {
       }
       this.nodes.put(key, edgesClone); //set into our clone Dictionary
     }
-    numNodes = nodes.size();
+    numNodes = this.nodes.size();
     correctPath = new int[numNodes]; //max path size
     visitedList = new Hashtable<>();
     priorityQueue = new LinkedList<>();
-//    displayGraph(nodes); //TODO: testing line
+    displayGraph(this.nodes); //TODO: testing line
   }
 
   // Meant to be run on weighted graphs

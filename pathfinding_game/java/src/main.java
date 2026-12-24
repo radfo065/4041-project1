@@ -61,12 +61,12 @@ public class main {
     testNodes5.put(0, new int[][] {});
 //    int[] expect  = {1, 4, 3, 6, 0, 0, 0};
 
-    int[][] testArray1 = {{-1, 6, 2, -1}, //if we illustrated it as a matrix.
-                          {6, -1, -1, 5}, //-1 for no connection.
-                          {2, -1, -1, 3},
-                          {-1, 5, 3, -1}}; //Dijkstra only runs on positive arrays
-//    int[] expected = {1, 3, 0, 0}; //extra zero because of initialization
-
+    int[][] testArray1 = {{1, 2, 3},
+                          {1, 2, 1},
+                          {4, 4, 3}};
+//    int[][] expect  = {{8, 8, 7},
+//                       {7, 6, 4},
+//                      {11, 7, 3}};
     int[][] testArray2 = {{1, 1, 3, 2},
                           {2, 3, 2, 1},
                           {1, 1, 2, 1},

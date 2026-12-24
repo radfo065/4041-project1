@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 
 //must be run on square matrices.
-public class Game {
+public class Project2Game {
 
   public static final String ANSI_RED = "\u001B[31m";
   public static final String ANSI_YELLOW = "\u001B[33m";
@@ -18,7 +18,7 @@ public class Game {
   private int numMoves;
   private Scanner userInput;
 
-  public Game(Dictionary<Integer, int[][]> gameNodes) {
+  public Project2Game(Dictionary<Integer, int[][]> gameNodes) {
     this.gameNodes = gameNodes;
     if (gameNodes == null) {
       System.out.println("Can't play Pathfinding on a null graph!");

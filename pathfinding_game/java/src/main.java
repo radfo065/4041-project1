@@ -1,5 +1,6 @@
 import java.util.Dictionary;
 import java.util.Hashtable;
+import java.util.Scanner;
 
 public class main {
 
@@ -81,30 +82,59 @@ public class main {
                           {2, 5, 3, 2, 9, 1, 4},
                           {7, 3, 4, 4, 6, 3, 5},
                           {1, 9, 3, 2, 6, 9, 0}};
-//    Scanner userInput = new Scanner(System.in);
-//    System.out.println("Pick a difficulty!\n\t'e' - Easy;\n\t'm' - Medium\n\t'h' - Hard");
-//    String choice = userInput.next();
-//    while (!(choice.equals("e")) && !(choice.equals("m")) && !(choice.equals("h"))){
-//      System.out.println("[Invalid input]\nChoose 'e', 'm', or 'h'\n");
-//      choice = userInput.next();
-//    }
-//    if (choice.equals("e")) {
-//      Game pathfindingGame = new Project1Game(testArray1);
-//      pathfindingGame.play();
-//      userInput.close();
-//    } else if (choice.equals("m")) {
-//      Game pathfindingGame = new Project1Game(testArray2);
-//      pathfindingGame.play();
-//      userInput.close();
-//    } else {
-//      Game pathfindingGame = new Project1Game(testArray3);
-//      pathfindingGame.play();
-//      userInput.close();
-//    }
-//    DijkstraPathFinder testPathFinder = new DijkstraPathFinder(testNodes4);
-//    testPathFinder.findCorrectPath();
-    Game pathfindingGame = new Game(testNodes5);
-    pathfindingGame.play();
+
+    Scanner userInput = new Scanner(System.in);
+    System.out.println("Would you like to play Pathfinding? Select Version:\n" +
+        "\tMatrix Pathfinding: 'm'\n\tGraph Pathfinding: 'g'");
+    String choice = userInput.next();
+    while (!(choice.equals("m")) && !(choice.equals("g"))){
+      System.out.println("[Invalid input]\nChoose 'm', or 'g'\n");
+      choice = userInput.next();
+    }
+    if (choice.equals("m")) {
+      System.out.println("MATRIX PATHFINDING:\n\nPick a difficulty!\n\t" +
+          "'e' - Easy;\n\t'm' - Medium\n\t'h' - Hard");
+      choice = userInput.next();
+      while (!(choice.equals("e")) && !(choice.equals("m")) && !(choice.equals("h"))) {
+        System.out.println("[Invalid input]\nChoose 'e', 'm', or 'h'\n");
+        choice = userInput.next();
+      }
+      if (choice.equals("e")) {
+        Project1Game pathfindingGame = new Project1Game(testArray1);
+        pathfindingGame.play();
+        userInput.close();
+      } else if (choice.equals("m")) {
+        Project1Game pathfindingGame = new Project1Game(testArray2);
+        pathfindingGame.play();
+        userInput.close();
+      } else {
+        Project1Game pathfindingGame = new Project1Game(testArray3);
+        pathfindingGame.play();
+        userInput.close();
+      }
+    }
+    else {
+      System.out.println("GRAPH PATHFINDING:\n\nPick a difficulty!\n\t" +
+          "'e' - Easy;\n\t'm' - Medium\n\t'h' - Hard");
+      choice = userInput.next();
+      while (!(choice.equals("e")) && !(choice.equals("m")) && !(choice.equals("h"))) {
+        System.out.println("[Invalid input]\nChoose 'e', 'm', or 'h'\n");
+        choice = userInput.next();
+      }
+      if (choice.equals("e")) {
+        Project2Game pathfindingGame = new Project2Game(testNodes2);
+        pathfindingGame.play();
+        userInput.close();
+      } else if (choice.equals("m")) {
+        Project2Game pathfindingGame = new Project2Game(testNodes5);
+        pathfindingGame.play();
+        userInput.close();
+      } else {
+        Project2Game pathfindingGame = new Project2Game(testNodes4);
+        pathfindingGame.play();
+        userInput.close();
+      }
+    }
   }
 
 }
